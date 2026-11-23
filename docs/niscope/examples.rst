@@ -12,6 +12,15 @@ niscope_configured_acquisition.py
    :encoding: utf8
    :caption: `(niscope_configured_acquisition.py) <https://github.com/ni/nimi-python/blob/master/src/niscope/examples/niscope_configured_acquisition.py>`_
 
+niscope_digital_filtering.py
+----------------------------
+
+.. literalinclude:: ../../src/niscope/examples/niscope_digital_filtering.py
+   :language: python
+   :linenos:
+   :encoding: utf8
+   :caption: `(niscope_digital_filtering.py) <https://github.com/ni/nimi-python/blob/master/src/niscope/examples/niscope_digital_filtering.py>`_
+
 niscope_external_clocking.py
 ----------------------------
 
