@@ -121,9 +121,8 @@ class PythonBindingConfig:
         return self.proto_file.exists()
 
 
-# In alphabetical order except put nifake first and nimodinst/nitclk last
-# - nifake first to get the most code generator coverage
-# - nimodinst last so that the version from nimodinst is used for any global versions (docs/conf.py)
+# In alphabetical order except put nifake first
+# - nifake first to serve as the canary in the coal mine for codegen issues.
 BINDING_CONFIGS = {d.name: d for d in (
     PythonBindingConfig(
         'nifake',
@@ -142,6 +141,10 @@ BINDING_CONFIGS = {d.name: d for d in (
         omit_doc_files=('rep_caps.rst',)),
     PythonBindingConfig('nifgen'),
     PythonBindingConfig(
+        'nimodinst',
+        omit_py_files=('enums.py', '_attributes.py'),
+        omit_doc_files=('rep_caps.rst', 'enums.rst')),
+    PythonBindingConfig(
         'nirfsa',
         extra_py_files=('_complextype.py',),
         custom_types=('coefficient_info_type.py', 'waveform_info.py', 'spectrum_info_type.py')),
@@ -156,10 +159,6 @@ BINDING_CONFIGS = {d.name: d for d in (
         'nise',
         omit_py_files=('_attributes.py',),
         omit_doc_files=('rep_caps.rst',)),
-    PythonBindingConfig(
-        'nimodinst',
-        omit_py_files=('enums.py', '_attributes.py'),
-        omit_doc_files=('rep_caps.rst', 'enums.rst')),
     PythonBindingConfig(
         'nitclk',
         omit_py_files=('enums.py',),

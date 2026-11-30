@@ -7,11 +7,10 @@ def test_bindings_match_source_folders():
     assert set(codegen.BINDING_CONFIGS) == src_bindings
 
 
-def test_nifake_is_first_and_nimodinst_nitclk_are_last():
+def test_nifake_is_first():
     names = list(codegen.BINDING_CONFIGS)
 
     assert names[0] == 'nifake'
-    assert names[-2:] == ['nimodinst', 'nitclk']
 
 
 def test_grpc_supported_follows_proto_file():
