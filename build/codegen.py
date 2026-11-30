@@ -1,4 +1,4 @@
-"""Generate the driver bindings, documentation and installers.
+"""Generate the Python bindings, documentation and installers.
 
 Run from anywhere with ``python -m build.codegen {generate,clean,installers}``.
 """
@@ -29,7 +29,7 @@ SRC_DIR = ROOT_DIR / 'src'
 SHARED_PROTOS_DIR = SRC_DIR / 'shared_protos'
 NI_APIS_PROTOS_DIR = ROOT_DIR / 'third_party' / 'ni-apis' / 'ni' / 'grpcdevice' / 'v1'
 
-_drivers_with_processed_metadata = set()
+_bindings_with_processed_metadata = set()
 
 DEFAULT_PY_FILES_TO_GENERATE = (
     '_attributes.py',
@@ -55,8 +55,8 @@ DEFAULT_PY_FILES_TO_COPY = (
     '_visatype.py',
 )
 
-# Documentation files that are generated for every driver, as (file name, template name).
-# {driver} is replaced by the driver name.
+# Documentation files that are generated for every binding, as (file name, template name).
+# {driver} is replaced by the name of the binding (API).
 DEFAULT_DOC_FILES_TO_GENERATE = (
     ('about_{driver}.inc', 'about_driver.inc.mako'),
     ('index.rst', 'index.rst.mako'),
@@ -82,8 +82,8 @@ DOC_CONFIG_FILES_TO_GENERATE = (
 
 
 @dataclass(frozen=True)
-class Driver:
-    """How a driver differs from the default set of generated files."""
+class PythonBindingConfig:
+    """How a binding differs from the default set of generated files."""
     name: str
     extra_py_files: tuple = ()
     omit_py_files: tuple = ()
@@ -124,43 +124,43 @@ class Driver:
 # In alphabetical order except put nifake first and nimodinst/nitclk last
 # - nifake first to get the most code generator coverage
 # - nimodinst last so that the version from nimodinst is used for any global versions (docs/conf.py)
-DRIVERS = {d.name: d for d in (
-    Driver(
+BINDING_CONFIGS = {d.name: d for d in (
+    PythonBindingConfig(
         'nifake',
         extra_py_files=('_complextype.py',),
         custom_types=('custom_struct.py', 'custom_struct_typedef.py', 'custom_struct_nested_typedef.py'),
         has_docs=False),
-    Driver(
+    PythonBindingConfig(
         'nidcpower',
         custom_types=('lcr_load_compensation_spot.py', 'lcr_measurement.py')),
-    Driver(
+    PythonBindingConfig(
         'nidigital',
         custom_types=('history_ram_cycle_information.py',),
         proto_file_name='nidigitalpattern.proto'),
-    Driver(
+    PythonBindingConfig(
         'nidmm',
         omit_doc_files=('rep_caps.rst',)),
-    Driver('nifgen'),
-    Driver(
+    PythonBindingConfig('nifgen'),
+    PythonBindingConfig(
         'nirfsa',
         extra_py_files=('_complextype.py',),
         custom_types=('coefficient_info_type.py', 'waveform_info.py', 'spectrum_info_type.py')),
-    Driver(
+    PythonBindingConfig(
         'nirfsg',
         extra_py_files=('_complextype.py',)),
-    Driver(
+    PythonBindingConfig(
         'niscope',
         custom_types=('waveform_info.py', 'measurement_stats.py')),
-    Driver('niswitch'),
-    Driver(
+    PythonBindingConfig('niswitch'),
+    PythonBindingConfig(
         'nise',
         omit_py_files=('_attributes.py',),
         omit_doc_files=('rep_caps.rst',)),
-    Driver(
+    PythonBindingConfig(
         'nimodinst',
         omit_py_files=('enums.py', '_attributes.py'),
         omit_doc_files=('rep_caps.rst', 'enums.rst')),
-    Driver(
+    PythonBindingConfig(
         'nitclk',
         omit_py_files=('enums.py',),
         omit_doc_files=('rep_caps.rst', 'enums.rst')),
@@ -176,39 +176,39 @@ def _trace(action, path):
     print(f'{action:>15}: {path}')
 
 
-def _find_template(driver, template_name):
-    """Use the driver's own template if it has one, otherwise the shared one."""
-    driver_template = driver.src_dir / 'templates' / template_name
-    if driver_template.exists():
-        return driver_template
+def _find_template(binding_config, template_name):
+    """Use the binding's own template if it has one, otherwise the shared one."""
+    binding_template = binding_config.src_dir / 'templates' / template_name
+    if binding_template.exists():
+        return binding_template
     return TEMPLATES_DIR / template_name
 
 
-def py_files_to_generate(driver):
-    files = DEFAULT_PY_FILES_TO_GENERATE + driver.extra_py_files
-    if driver.grpc_supported:
-        stem = driver.proto_file.stem
+def py_files_to_generate(binding_config):
+    files = DEFAULT_PY_FILES_TO_GENERATE + binding_config.extra_py_files
+    if binding_config.grpc_supported:
+        stem = binding_config.proto_file.stem
         files += GRPC_PY_FILES_TO_GENERATE + (f'{stem}_pb2.py', f'{stem}_pb2_grpc.py', 'nidevice_pb2.py', 'nidevice_pb2_grpc.py')
-    return tuple(f for f in files if f not in driver.omit_py_files)
+    return tuple(f for f in files if f not in binding_config.omit_py_files)
 
 
-def doc_files_to_generate(driver):
+def doc_files_to_generate(binding_config):
     """Returns (file name, template name) pairs."""
     files = DEFAULT_DOC_FILES_TO_GENERATE
-    if driver.grpc_supported:
+    if binding_config.grpc_supported:
         files += GRPC_DOC_FILES_TO_GENERATE
     return tuple(
-        (name.format(driver=driver.name), template)
+        (name.format(driver=binding_config.name), template)
         for name, template in files
-        if name not in driver.omit_doc_files)
+        if name not in binding_config.omit_doc_files)
 
 
-def unit_test_files_to_copy(driver):
-    return tuple(sorted((driver.src_dir / 'unit_tests').glob('*.py')))
+def unit_test_files_to_copy(binding_config):
+    return tuple(sorted((binding_config.src_dir / 'unit_tests').glob('*.py')))
 
 
-def example_files(driver):
-    examples_dir = driver.src_dir / 'examples'
+def example_files(binding_config):
+    examples_dir = binding_config.src_dir / 'examples'
     if not examples_dir.is_dir():
         return ()
     return tuple(
@@ -216,27 +216,27 @@ def example_files(driver):
         if f.is_file() and '__pycache__' not in f.parts and f.suffix != '.pyc')
 
 
-def readme_parts(driver):
-    """Files that are concatenated to create the driver's README.rst."""
+def readme_parts(binding_config):
+    """Files that are concatenated to create the binding's README.rst."""
     return (
         STATIC_DOCS_DIR / 'status_project.inc',
-        driver.docs_dir / f'about_{driver.name}.inc',
-        driver.docs_dir / 'status.inc',
-        driver.docs_dir / 'installation.inc',
+        binding_config.docs_dir / f'about_{binding_config.name}.inc',
+        binding_config.docs_dir / 'status.inc',
+        binding_config.docs_dir / 'installation.inc',
         STATIC_DOCS_DIR / 'contributing.inc',
-        STATIC_DOCS_DIR / f'{driver.name}_usage.inc',
+        STATIC_DOCS_DIR / f'{binding_config.name}_usage.inc',
         STATIC_DOCS_DIR / 'support.inc',
-        STATIC_DOCS_DIR / f'{driver.name}_documentation.inc',
+        STATIC_DOCS_DIR / f'{binding_config.name}_documentation.inc',
         STATIC_DOCS_DIR / 'license.inc',
     )
 
 
 def root_readme_parts():
-    driver_status_files = tuple(sorted(DOCS_DIR.glob('*/status.inc')))
+    binding_status_files = tuple(sorted(DOCS_DIR.glob('*/status.inc')))
     return (
         STATIC_DOCS_DIR / 'status_project.inc',
         STATIC_DOCS_DIR / 'about.inc',
-        *driver_status_files,
+        *binding_status_files,
         STATIC_DOCS_DIR / 'installation.inc',
         STATIC_DOCS_DIR / 'contributing.inc',
         STATIC_DOCS_DIR / 'nidmm_usage.inc',
@@ -247,28 +247,28 @@ def root_readme_parts():
 
 
 def rewrite_pb2_imports(contents, proto_stem):
-    """Make the generated modules import each other as part of the driver package."""
+    """Make the generated modules import each other as part of the binding package."""
     for stem in ('nidevice', proto_stem):
         contents = re.sub(rb'^import ' + stem.encode() + rb'_pb2', b'from . import ' + stem.encode() + rb'_pb2', contents, flags=re.MULTILINE)
     return contents
 
 
-def _load_metadata(driver):
+def _load_metadata(binding_config):
     # Every template must start from freshly loaded metadata because loading it modifies it in place.
     for name in [n for n in sys.modules if n == 'metadata' or n.startswith('metadata.')]:
         del sys.modules[name]
-    # The processed metadata files are the same every time, so only write them once per driver.
-    metadata_add_all.write_processed_metadata = driver.name not in _drivers_with_processed_metadata
-    _drivers_with_processed_metadata.add(driver.name)
-    return load_build(str(driver.metadata_dir))
+    # The processed metadata files are the same every time, so only write them once per binding.
+    metadata_add_all.write_processed_metadata = binding_config.name not in _bindings_with_processed_metadata
+    _bindings_with_processed_metadata.add(binding_config.name)
+    return load_build(str(binding_config.metadata_dir))
 
 
-def render_template(driver, template, dest_file):
+def render_template(binding_config, template, dest_file):
     _trace('Generating', dest_file)
     Path(dest_file).parent.mkdir(parents=True, exist_ok=True)
     template_params = {
-        'metadata': _load_metadata(driver),
-        'include_grpc_support': driver.grpc_supported,
+        'metadata': _load_metadata(binding_config),
+        'include_grpc_support': binding_config.grpc_supported,
     }
     generate_template(str(template), template_params, str(dest_file))
 
@@ -287,27 +287,27 @@ def concatenate_files(sources, dest_file):
             dest.write(Path(source).read_bytes())
 
 
-def generate_pb2_files(driver):
-    stem = driver.proto_file.stem
-    proto_dirs = (driver.metadata_dir, SHARED_PROTOS_DIR, NI_APIS_PROTOS_DIR)
+def generate_pb2_files(binding_config):
+    stem = binding_config.proto_file.stem
+    proto_dirs = (binding_config.metadata_dir, SHARED_PROTOS_DIR, NI_APIS_PROTOS_DIR)
     for proto_stem in (stem, 'nidevice'):
-        _trace('Generating', driver.module_dir / f'{proto_stem}_pb2.py and {proto_stem}_pb2_grpc.py')
+        _trace('Generating', binding_config.module_dir / f'{proto_stem}_pb2.py and {proto_stem}_pb2_grpc.py')
         command = [sys.executable, '-m', 'grpc_tools.protoc']
         command += [f'-I={d}' for d in proto_dirs]
-        command += [f'--python_out={driver.module_dir}', f'--grpc_python_out={driver.module_dir}', f'{proto_stem}.proto']
+        command += [f'--python_out={binding_config.module_dir}', f'--grpc_python_out={binding_config.module_dir}', f'{proto_stem}.proto']
         subprocess.run(command, cwd=ROOT_DIR, check=True)
     for suffix in ('_pb2.py', '_pb2_grpc.py'):
         for proto_stem in (stem, 'nidevice'):
-            pb2_file = driver.module_dir / f'{proto_stem}{suffix}'
+            pb2_file = binding_config.module_dir / f'{proto_stem}{suffix}'
             pb2_file.write_bytes(rewrite_pb2_imports(pb2_file.read_bytes(), stem))
 
 
-def zip_examples(driver):
-    files = example_files(driver)
+def zip_examples(binding_config):
+    files = example_files(binding_config)
     if not files:
         return
-    examples_dir = driver.src_dir / 'examples'
-    zip_path = GENERATED_DIR / 'examples' / f'{driver.name}_examples.zip'
+    examples_dir = binding_config.src_dir / 'examples'
+    zip_path = GENERATED_DIR / 'examples' / f'{binding_config.name}_examples.zip'
     _trace('Zipping', zip_path)
     zip_path.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as zip_file:
@@ -315,66 +315,66 @@ def zip_examples(driver):
             zip_file.write(f, f.relative_to(examples_dir).as_posix())
 
 
-def generate_driver(driver):
+def generate_python_binding(binding_config):
     print()
-    print(f'Making {driver.name}')
+    print(f'Making {binding_config.name}')
 
-    for file_name in py_files_to_generate(driver):
+    for file_name in py_files_to_generate(binding_config):
         if file_name.endswith(('_pb2.py', '_pb2_grpc.py')):
             continue
-        dest = driver.module_dir / file_name
-        render_template(driver, _find_template(driver, Path(file_name).name + '.mako'), dest)
-    if driver.grpc_supported:
-        generate_pb2_files(driver)
+        dest = binding_config.module_dir / file_name
+        render_template(binding_config, _find_template(binding_config, Path(file_name).name + '.mako'), dest)
+    if binding_config.grpc_supported:
+        generate_pb2_files(binding_config)
 
     for file_name in DEFAULT_PY_FILES_TO_COPY:
-        copy_file(TEMPLATES_DIR / file_name, driver.module_dir / file_name)
-    for file_name in driver.custom_types:
-        copy_file(driver.src_dir / 'custom_types' / file_name, driver.module_dir / file_name)
-    for source in unit_test_files_to_copy(driver):
-        copy_file(source, driver.module_dir / 'unit_tests' / source.name)
+        copy_file(TEMPLATES_DIR / file_name, binding_config.module_dir / file_name)
+    for file_name in binding_config.custom_types:
+        copy_file(binding_config.src_dir / 'custom_types' / file_name, binding_config.module_dir / file_name)
+    for source in unit_test_files_to_copy(binding_config):
+        copy_file(source, binding_config.module_dir / 'unit_tests' / source.name)
 
-    render_template(driver, TEMPLATES_DIR / 'setup.py.mako', driver.output_dir / 'setup.py')
-    render_template(driver, TEMPLATES_DIR / 'tox-system_tests.ini.mako', driver.output_dir / 'tox-system_tests.ini')
+    render_template(binding_config, TEMPLATES_DIR / 'setup.py.mako', binding_config.output_dir / 'setup.py')
+    render_template(binding_config, TEMPLATES_DIR / 'tox-system_tests.ini.mako', binding_config.output_dir / 'tox-system_tests.ini')
 
-    if driver.has_docs:
-        for file_name, template_name in doc_files_to_generate(driver):
-            render_template(driver, _find_template(driver, template_name), driver.docs_dir / file_name)
+    if binding_config.has_docs:
+        for file_name, template_name in doc_files_to_generate(binding_config):
+            render_template(binding_config, _find_template(binding_config, template_name), binding_config.docs_dir / file_name)
         for file_name, template_name in DOC_CONFIG_FILES_TO_GENERATE:
-            render_template(driver, _find_template(driver, template_name), driver.docs_dir / file_name)
+            render_template(binding_config, _find_template(binding_config, template_name), binding_config.docs_dir / file_name)
 
     # We can't build the actual readme for nifake since not all the files are created.
     # A placeholder is needed for inclusion into the wheel that will never be used.
-    if driver.has_docs:
-        concatenate_files(readme_parts(driver), driver.output_dir / 'README.rst')
+    if binding_config.has_docs:
+        concatenate_files(readme_parts(binding_config), binding_config.output_dir / 'README.rst')
     else:
-        copy_file(ROOT_DIR / 'LICENSE', driver.output_dir / 'README.rst')
+        copy_file(ROOT_DIR / 'LICENSE', binding_config.output_dir / 'README.rst')
 
-    zip_examples(driver)
+    zip_examples(binding_config)
 
 
-def generate(drivers, include_root_readme):
+def generate(binding_configs, include_root_readme):
     # The templates and metadata processing use paths relative to the root of the repository.
     os.chdir(ROOT_DIR)
     GENERATED_DIR.mkdir(exist_ok=True)
-    for driver in drivers:
-        generate_driver(driver)
+    for bc in binding_configs:
+        generate_python_binding(bc)
     if include_root_readme:
         print()
         print('Making Global Files')
         concatenate_files(root_readme_parts(), ROOT_DIR / 'README.rst')
 
 
-def clean(drivers):
+def clean(binding_configs):
     print('Cleaning...')
     shutil.rmtree(GENERATED_DIR, ignore_errors=True)
     for pycache_dir in BUILD_HELPER_DIR.rglob('__pycache__'):
         shutil.rmtree(pycache_dir, ignore_errors=True)
     for pyc_file in BUILD_HELPER_DIR.rglob('*.pyc'):
         pyc_file.unlink()
-    for driver in drivers:
-        if driver.docs_dir.is_dir():
-            for doc_file in driver.docs_dir.iterdir():
+    for bc in binding_configs:
+        if bc.docs_dir.is_dir():
+            for doc_file in bc.docs_dir.iterdir():
                 if doc_file.is_file():
                     doc_file.unlink()
     (ROOT_DIR / '.coverage').unlink(missing_ok=True)
@@ -383,21 +383,21 @@ def clean(drivers):
     GENERATED_DIR.mkdir(exist_ok=True)
 
 
-def installers(drivers, verbose):
-    for driver in drivers:
+def installers(binding_configs, verbose):
+    for bc in binding_configs:
         print()
-        print(f'Making {driver.name} installers')
-        log_file = driver.output_dir / 'log' / 'sdist_wheel.log'
+        print(f'Making {bc.name} installers')
+        log_file = bc.output_dir / 'log' / 'sdist_wheel.log'
         log_file.parent.mkdir(parents=True, exist_ok=True)
-        _trace('Creating sdist and wheel', driver.output_dir / 'dist')
+        _trace('Creating sdist and wheel', bc.output_dir / 'dist')
         result = subprocess.run(
             [sys.executable, '-m', 'build'],
-            cwd=driver.output_dir, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            cwd=bc.output_dir, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         log_file.write_bytes(result.stdout)
         if verbose or result.returncode != 0:
             sys.stdout.write(result.stdout.decode(errors='replace'))
         if result.returncode != 0:
-            sys.exit(f'Building the installers for {driver.name} failed. See {log_file}')
+            sys.exit(f'Building the installers for {bc.name} failed. See {log_file}')
 
 
 def parse_args(argv=None):
@@ -411,8 +411,8 @@ def parse_args(argv=None):
 
     drivers_parent = argparse.ArgumentParser(add_help=False)
     drivers_parent.add_argument(
-        '--driver', action='append', choices=list(DRIVERS), dest='drivers', metavar='DRIVER',
-        help=f'Driver to process. Can be repeated. Default is all drivers: {", ".join(DRIVERS)}')
+        '--driver', action='append', choices=list(BINDING_CONFIGS), dest='drivers', metavar='DRIVER',
+        help=f'Driver to process. Can be repeated. Default is all drivers: {", ".join(BINDING_CONFIGS)}')
 
     parser = argparse.ArgumentParser(prog='build.codegen', description=__doc__.splitlines()[0])
     subparsers = parser.add_subparsers(dest='command', required=True)
@@ -438,13 +438,13 @@ def main(argv=None):
     else:
         configure_logging(logging.WARNING, args.log_file)
 
-    drivers = [DRIVERS[name] for name in args.drivers] if args.drivers else list(DRIVERS.values())
+    binding_configs = [BINDING_CONFIGS[name] for name in args.drivers] if args.drivers else list(BINDING_CONFIGS.values())
     if args.command == 'generate':
-        generate(drivers, include_root_readme=not args.drivers)
+        generate(binding_configs, include_root_readme=not args.drivers)
     elif args.command == 'clean':
-        clean(drivers)
+        clean(binding_configs)
     elif args.command == 'installers':
-        installers(drivers, args.verbose > 0)
+        installers(binding_configs, args.verbose > 0)
 
 
 if __name__ == '__main__':
