@@ -20,7 +20,7 @@ def test_grpc_supported_follows_proto_file():
 
 
 def test_py_files_to_generate_default_binding_with_grpc():
-    files = codegen.py_files_to_generate(codegen.BINDING_CONFIGS['nidmm'])
+    files = codegen.BINDING_CONFIGS['nidmm'].py_files_to_generate()
 
     assert 'session.py' in files
     assert 'unit_tests/_mock_helper.py' in files
@@ -31,7 +31,7 @@ def test_py_files_to_generate_default_binding_with_grpc():
 
 
 def test_py_files_to_generate_uses_proto_file_name():
-    files = codegen.py_files_to_generate(codegen.BINDING_CONFIGS['nidigital'])
+    files = codegen.BINDING_CONFIGS['nidigital'].py_files_to_generate()
 
     assert 'nidigitalpattern_pb2.py' in files
     assert 'nidigitalpattern_pb2_grpc.py' in files
@@ -39,25 +39,25 @@ def test_py_files_to_generate_uses_proto_file_name():
 
 
 def test_py_files_to_generate_extra_and_omitted_files():
-    assert '_complextype.py' in codegen.py_files_to_generate(codegen.BINDING_CONFIGS['nifake'])
-    assert '_complextype.py' in codegen.py_files_to_generate(codegen.BINDING_CONFIGS['nirfsa'])
-    assert '_attributes.py' not in codegen.py_files_to_generate(codegen.BINDING_CONFIGS['nise'])
-    assert 'enums.py' in codegen.py_files_to_generate(codegen.BINDING_CONFIGS['nise'])
-    assert 'enums.py' not in codegen.py_files_to_generate(codegen.BINDING_CONFIGS['nitclk'])
-    assert '_attributes.py' in codegen.py_files_to_generate(codegen.BINDING_CONFIGS['nitclk'])
-    nimodinst_files = codegen.py_files_to_generate(codegen.BINDING_CONFIGS['nimodinst'])
+    assert '_complextype.py' in codegen.BINDING_CONFIGS['nifake'].py_files_to_generate()
+    assert '_complextype.py' in codegen.BINDING_CONFIGS['nirfsa'].py_files_to_generate()
+    assert '_attributes.py' not in codegen.BINDING_CONFIGS['nise'].py_files_to_generate()
+    assert 'enums.py' in codegen.BINDING_CONFIGS['nise'].py_files_to_generate()
+    assert 'enums.py' not in codegen.BINDING_CONFIGS['nitclk'].py_files_to_generate()
+    assert '_attributes.py' in codegen.BINDING_CONFIGS['nitclk'].py_files_to_generate()
+    nimodinst_files = codegen.BINDING_CONFIGS['nimodinst'].py_files_to_generate()
     assert 'enums.py' not in nimodinst_files
     assert '_attributes.py' not in nimodinst_files
 
 
 def test_py_files_to_generate_without_grpc_has_no_pb2_files():
-    files = codegen.py_files_to_generate(codegen.BINDING_CONFIGS['nitclk'])
+    files = codegen.BINDING_CONFIGS['nitclk'].py_files_to_generate()
 
     assert not [f for f in files if 'pb2' in f or 'grpc' in f]
 
 
 def test_doc_files_to_generate_names_are_binding_specific():
-    files = dict(codegen.doc_files_to_generate(codegen.BINDING_CONFIGS['nidmm']))
+    files = dict(codegen.BINDING_CONFIGS['nidmm'].doc_files_to_generate())
 
     assert files['about_nidmm.inc'] == 'about_driver.inc.mako'
     assert files['nidmm.rst'] == 'driver.rst.mako'
@@ -66,20 +66,20 @@ def test_doc_files_to_generate_names_are_binding_specific():
 
 
 def test_doc_files_to_generate_omitted_files():
-    nitclk_files = dict(codegen.doc_files_to_generate(codegen.BINDING_CONFIGS['nitclk']))
+    nitclk_files = dict(codegen.BINDING_CONFIGS['nitclk'].doc_files_to_generate())
 
     assert 'enums.rst' not in nitclk_files
     assert 'rep_caps.rst' not in nitclk_files
     assert 'grpc_session_options.rst' not in nitclk_files
-    assert 'rep_caps.rst' in dict(codegen.doc_files_to_generate(codegen.BINDING_CONFIGS['niswitch']))
+    assert 'rep_caps.rst' in dict(codegen.BINDING_CONFIGS['niswitch'].doc_files_to_generate())
 
 
 def test_find_template_prefers_binding_template():
     nitclk = codegen.BINDING_CONFIGS['nitclk']
 
-    assert codegen._find_template(nitclk, 'session.py.mako') == nitclk.src_dir / 'templates' / 'session.py.mako'
-    assert codegen._find_template(nitclk, 'errors.py.mako') == codegen.TEMPLATES_DIR / 'errors.py.mako'
-    assert codegen._find_template(codegen.BINDING_CONFIGS['nidmm'], 'session.py.mako') == codegen.TEMPLATES_DIR / 'session.py.mako'
+    assert nitclk.find_template('session.py.mako') == nitclk.src_dir / 'templates' / 'session.py.mako'
+    assert nitclk.find_template('errors.py.mako') == codegen.TEMPLATES_DIR / 'errors.py.mako'
+    assert codegen.BINDING_CONFIGS['nidmm'].find_template('session.py.mako') == codegen.TEMPLATES_DIR / 'session.py.mako'
 
 
 def test_custom_types_exist():
@@ -92,11 +92,11 @@ def test_nifake_has_no_docs_or_examples():
     nifake = codegen.BINDING_CONFIGS['nifake']
 
     assert not nifake.has_docs
-    assert codegen.example_files(nifake) == ()
+    assert nifake.example_files() == ()
 
 
 def test_example_files_are_sorted_and_skip_bytecode():
-    files = codegen.example_files(codegen.BINDING_CONFIGS['nidmm'])
+    files = codegen.BINDING_CONFIGS['nidmm'].example_files()
 
     assert files
     assert list(files) == sorted(files)
@@ -104,7 +104,7 @@ def test_example_files_are_sorted_and_skip_bytecode():
 
 
 def test_readme_parts_for_binding():
-    parts = codegen.readme_parts(codegen.BINDING_CONFIGS['nidmm'])
+    parts = codegen.BINDING_CONFIGS['nidmm'].readme_parts()
 
     assert [p.name for p in parts] == [
         'status_project.inc',

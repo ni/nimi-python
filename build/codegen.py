@@ -83,7 +83,7 @@ DOC_CONFIG_FILES_TO_GENERATE = (
 
 @dataclass(frozen=True)
 class PythonBindingConfig:
-    """How a binding differs from the default set of generated files."""
+    """Configuration and resource lookup for a Python binding."""
     name: str
     extra_py_files: tuple = ()
     omit_py_files: tuple = ()
@@ -119,6 +119,55 @@ class PythonBindingConfig:
     @property
     def grpc_supported(self):
         return self.proto_file.exists()
+
+    def find_template(self, template_name):
+        """Use the binding's own template if it has one, otherwise the shared one."""
+        binding_template = self.src_dir / 'templates' / template_name
+        if binding_template.exists():
+            return binding_template
+        return TEMPLATES_DIR / template_name
+
+    def py_files_to_generate(self):
+        files = DEFAULT_PY_FILES_TO_GENERATE + self.extra_py_files
+        if self.grpc_supported:
+            stem = self.proto_file.stem
+            files += GRPC_PY_FILES_TO_GENERATE + (f'{stem}_pb2.py', f'{stem}_pb2_grpc.py', 'nidevice_pb2.py', 'nidevice_pb2_grpc.py')
+        return tuple(f for f in files if f not in self.omit_py_files)
+
+    def doc_files_to_generate(self):
+        """Returns (file name, template name) pairs."""
+        files = DEFAULT_DOC_FILES_TO_GENERATE
+        if self.grpc_supported:
+            files += GRPC_DOC_FILES_TO_GENERATE
+        return tuple(
+            (name.format(driver=self.name), template)
+            for name, template in files
+            if name not in self.omit_doc_files)
+
+    def unit_test_files_to_copy(self):
+        return tuple(sorted((self.src_dir / 'unit_tests').glob('*.py')))
+
+    def example_files(self):
+        examples_dir = self.src_dir / 'examples'
+        if not examples_dir.is_dir():
+            return ()
+        return tuple(
+            f for f in sorted(examples_dir.rglob('*'))
+            if f.is_file() and '__pycache__' not in f.parts and f.suffix != '.pyc')
+
+    def readme_parts(self):
+        """Files that are concatenated to create the binding's README.rst."""
+        return (
+            STATIC_DOCS_DIR / 'status_project.inc',
+            self.docs_dir / f'about_{self.name}.inc',
+            self.docs_dir / 'status.inc',
+            self.docs_dir / 'installation.inc',
+            STATIC_DOCS_DIR / 'contributing.inc',
+            STATIC_DOCS_DIR / f'{self.name}_usage.inc',
+            STATIC_DOCS_DIR / 'support.inc',
+            STATIC_DOCS_DIR / f'{self.name}_documentation.inc',
+            STATIC_DOCS_DIR / 'license.inc',
+        )
 
 
 # In alphabetical order except put nifake first
@@ -173,61 +222,6 @@ def _trace(action, path):
     except ValueError:
         pass
     print(f'{action:>15}: {path}')
-
-
-def _find_template(binding_config, template_name):
-    """Use the binding's own template if it has one, otherwise the shared one."""
-    binding_template = binding_config.src_dir / 'templates' / template_name
-    if binding_template.exists():
-        return binding_template
-    return TEMPLATES_DIR / template_name
-
-
-def py_files_to_generate(binding_config):
-    files = DEFAULT_PY_FILES_TO_GENERATE + binding_config.extra_py_files
-    if binding_config.grpc_supported:
-        stem = binding_config.proto_file.stem
-        files += GRPC_PY_FILES_TO_GENERATE + (f'{stem}_pb2.py', f'{stem}_pb2_grpc.py', 'nidevice_pb2.py', 'nidevice_pb2_grpc.py')
-    return tuple(f for f in files if f not in binding_config.omit_py_files)
-
-
-def doc_files_to_generate(binding_config):
-    """Returns (file name, template name) pairs."""
-    files = DEFAULT_DOC_FILES_TO_GENERATE
-    if binding_config.grpc_supported:
-        files += GRPC_DOC_FILES_TO_GENERATE
-    return tuple(
-        (name.format(driver=binding_config.name), template)
-        for name, template in files
-        if name not in binding_config.omit_doc_files)
-
-
-def unit_test_files_to_copy(binding_config):
-    return tuple(sorted((binding_config.src_dir / 'unit_tests').glob('*.py')))
-
-
-def example_files(binding_config):
-    examples_dir = binding_config.src_dir / 'examples'
-    if not examples_dir.is_dir():
-        return ()
-    return tuple(
-        f for f in sorted(examples_dir.rglob('*'))
-        if f.is_file() and '__pycache__' not in f.parts and f.suffix != '.pyc')
-
-
-def readme_parts(binding_config):
-    """Files that are concatenated to create the binding's README.rst."""
-    return (
-        STATIC_DOCS_DIR / 'status_project.inc',
-        binding_config.docs_dir / f'about_{binding_config.name}.inc',
-        binding_config.docs_dir / 'status.inc',
-        binding_config.docs_dir / 'installation.inc',
-        STATIC_DOCS_DIR / 'contributing.inc',
-        STATIC_DOCS_DIR / f'{binding_config.name}_usage.inc',
-        STATIC_DOCS_DIR / 'support.inc',
-        STATIC_DOCS_DIR / f'{binding_config.name}_documentation.inc',
-        STATIC_DOCS_DIR / 'license.inc',
-    )
 
 
 def root_readme_parts():
@@ -302,7 +296,7 @@ def generate_pb2_files(binding_config):
 
 
 def zip_examples(binding_config):
-    files = example_files(binding_config)
+    files = binding_config.example_files()
     if not files:
         return
     examples_dir = binding_config.src_dir / 'examples'
@@ -318,11 +312,11 @@ def generate_python_binding(binding_config):
     print()
     print(f'Making {binding_config.name}')
 
-    for file_name in py_files_to_generate(binding_config):
+    for file_name in binding_config.py_files_to_generate():
         if file_name.endswith(('_pb2.py', '_pb2_grpc.py')):
             continue
         dest = binding_config.module_dir / file_name
-        render_template(binding_config, _find_template(binding_config, Path(file_name).name + '.mako'), dest)
+        render_template(binding_config, binding_config.find_template(Path(file_name).name + '.mako'), dest)
     if binding_config.grpc_supported:
         generate_pb2_files(binding_config)
 
@@ -330,22 +324,22 @@ def generate_python_binding(binding_config):
         copy_file(TEMPLATES_DIR / file_name, binding_config.module_dir / file_name)
     for file_name in binding_config.custom_types:
         copy_file(binding_config.src_dir / 'custom_types' / file_name, binding_config.module_dir / file_name)
-    for source in unit_test_files_to_copy(binding_config):
+    for source in binding_config.unit_test_files_to_copy():
         copy_file(source, binding_config.module_dir / 'unit_tests' / source.name)
 
     render_template(binding_config, TEMPLATES_DIR / 'setup.py.mako', binding_config.output_dir / 'setup.py')
     render_template(binding_config, TEMPLATES_DIR / 'tox-system_tests.ini.mako', binding_config.output_dir / 'tox-system_tests.ini')
 
     if binding_config.has_docs:
-        for file_name, template_name in doc_files_to_generate(binding_config):
-            render_template(binding_config, _find_template(binding_config, template_name), binding_config.docs_dir / file_name)
+        for file_name, template_name in binding_config.doc_files_to_generate():
+            render_template(binding_config, binding_config.find_template(template_name), binding_config.docs_dir / file_name)
         for file_name, template_name in DOC_CONFIG_FILES_TO_GENERATE:
-            render_template(binding_config, _find_template(binding_config, template_name), binding_config.docs_dir / file_name)
+            render_template(binding_config, binding_config.find_template(template_name), binding_config.docs_dir / file_name)
 
     # We can't build the actual readme for nifake since not all the files are created.
     # A placeholder is needed for inclusion into the wheel that will never be used.
     if binding_config.has_docs:
-        concatenate_files(readme_parts(binding_config), binding_config.output_dir / 'README.rst')
+        concatenate_files(binding_config.readme_parts(), binding_config.output_dir / 'README.rst')
     else:
         copy_file(ROOT_DIR / 'LICENSE', binding_config.output_dir / 'README.rst')
 
