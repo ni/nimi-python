@@ -76,7 +76,7 @@ Building **[`nimi-python`](https://github.com/ni/nimi-python)**
 
         tox -e clean
 
-1. To regenerate only some drivers, pass arguments to the code generator through `tox`. For example:
+1. To generate the code for a subset of the Python bindings, pass arguments to the code generator through `tox`. For example:
 
         tox -e py312-codegen -- --driver nidmm --driver nitclk
 
