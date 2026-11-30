@@ -80,10 +80,13 @@ Building **[`nimi-python`](https://github.com/ni/nimi-python)**
 
         tox -e py312-codegen -- --driver nidmm --driver nitclk
 
-   `tox` isn't required: with the `codegen` dependencies installed (see `deps` in [tox.ini](./tox.ini)), you can run the
-   code generator directly with `python -m build.codegen generate [--driver DRIVER ...]`.
-   It also has `clean` and `installers` commands; use `--help` for details.
-   The code generator always regenerates every file it is asked to.
+    You can bypass `tox` and run the code generator directly if for some reason you prefer it.
+    In order to do this, you must install all dependencies as listed in the `deps` section of
+    [tox.ini](./tox.ini); then run:
+
+        `python -m build.codegen generate [--driver DRIVER ...]`
+
+    The code generator also supports `clean` and `installers` commands. Use `--help` for details.
 
 
 Updating submodules
