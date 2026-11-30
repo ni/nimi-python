@@ -1,7 +1,6 @@
 """Generate the driver bindings, documentation and installers.
 
-Run from anywhere with ``python -m build.codegen {generate,clean,installers}``. Everything is
-regenerated on every run; no attempt is made to skip work that is already up to date.
+Run from anywhere with ``python -m build.codegen {generate,clean,installers}``.
 """
 
 import argparse
