@@ -74,12 +74,12 @@ def test_doc_files_to_generate_omitted_files():
     assert 'rep_caps.rst' in dict(codegen.BINDING_CONFIGS['niswitch'].doc_files_to_generate())
 
 
-def test_find_template_prefers_binding_template():
+def test_get_template_prefers_binding_template():
     nitclk = codegen.BINDING_CONFIGS['nitclk']
 
-    assert nitclk.find_template('session.py.mako') == nitclk.src_dir / 'templates' / 'session.py.mako'
-    assert nitclk.find_template('errors.py.mako') == codegen.TEMPLATES_DIR / 'errors.py.mako'
-    assert codegen.BINDING_CONFIGS['nidmm'].find_template('session.py.mako') == codegen.TEMPLATES_DIR / 'session.py.mako'
+    assert nitclk.get_template('session.py.mako') == nitclk.src_dir / 'templates' / 'session.py.mako'
+    assert nitclk.get_template('errors.py.mako') == codegen.TEMPLATES_DIR / 'errors.py.mako'
+    assert codegen.BINDING_CONFIGS['nidmm'].get_template('session.py.mako') == codegen.TEMPLATES_DIR / 'session.py.mako'
 
 
 def test_custom_types_exist():

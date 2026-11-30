@@ -120,7 +120,7 @@ class PythonBindingConfig:
     def grpc_supported(self):
         return self.proto_file.exists()
 
-    def find_template(self, template_name):
+    def get_template(self, template_name):
         """Use the binding's own template if it has one, otherwise the shared one."""
         binding_template = self.src_dir / 'templates' / template_name
         if binding_template.exists():
@@ -316,7 +316,7 @@ def generate_python_binding(binding_config):
         if file_name.endswith(('_pb2.py', '_pb2_grpc.py')):
             continue
         dest = binding_config.module_dir / file_name
-        render_template(binding_config, binding_config.find_template(Path(file_name).name + '.mako'), dest)
+        render_template(binding_config, binding_config.get_template(Path(file_name).name + '.mako'), dest)
     if binding_config.grpc_supported:
         generate_pb2_files(binding_config)
 
@@ -332,9 +332,9 @@ def generate_python_binding(binding_config):
 
     if binding_config.has_docs:
         for file_name, template_name in binding_config.doc_files_to_generate():
-            render_template(binding_config, binding_config.find_template(template_name), binding_config.docs_dir / file_name)
+            render_template(binding_config, binding_config.get_template(template_name), binding_config.docs_dir / file_name)
         for file_name, template_name in DOC_CONFIG_FILES_TO_GENERATE:
-            render_template(binding_config, binding_config.find_template(template_name), binding_config.docs_dir / file_name)
+            render_template(binding_config, binding_config.get_template(template_name), binding_config.docs_dir / file_name)
 
     # We can't build the actual readme for nifake since not all the files are created.
     # A placeholder is needed for inclusion into the wheel that will never be used.
