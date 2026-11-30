@@ -79,10 +79,9 @@ def main():
         tmu.tmu_start_input_debounce_time = 200e-9
         tmu.tmu_stop_input_debounce_time = 200e-9
         print("Same channel (DUTPin1): start debounce = 200 ns, stop debounce = 200 ns")
-        tmu.tmu_initiate()
-        measurement1 = tmu.tmu_fetch_averaged_measurement(10.0)
-        print(f"Period measurement with debounce: {measurement1:.6e} seconds")
-        tmu.tmu_abort()
+        with tmu.initiate_tmu():
+            measurement1 = tmu.tmu_fetch_averaged_measurement(10.0)
+            print(f"Period measurement with debounce: {measurement1:.6e} seconds")
 
         # ===================================================================
         # Example 2: Different Channels - Independent Debounce Times
@@ -114,10 +113,9 @@ def main():
         tmu.tmu_start_input_debounce_time = 200e-9
         tmu.tmu_stop_input_debounce_time = 500e-9
         print("Different channels: start (DUTPin1) debounce = 200 ns, stop (DUTPin2) debounce = 500 ns")
-        tmu.tmu_initiate()
-        measurement2 = tmu.tmu_fetch_averaged_measurement(10.0)
-        print(f"Skew measurement with independent debounce: {measurement2:.6e} seconds")
-        tmu.tmu_abort()
+        with tmu.initiate_tmu():
+            measurement2 = tmu.tmu_fetch_averaged_measurement(10.0)
+            print(f"Skew measurement with independent debounce: {measurement2:.6e} seconds")
 
         session.pins[""].selected_function = nidigital.enums.SelectedFunction.DISCONNECT
 

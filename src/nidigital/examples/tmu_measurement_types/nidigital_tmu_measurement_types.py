@@ -91,10 +91,9 @@ def main():
         tmu.tmu_edge_arm_source = "DUTPin1"
         tmu.tmu_edge_arm_source_event = nidigital.enums.TMUSourceEvent.VOL
         tmu.tmu_edge_arm_polarity = nidigital.enums.TMUPolarity.RISING
-        tmu.tmu_initiate()
-        period_measurement = tmu.tmu_fetch_averaged_measurement(10.0)
-        print(f"Period: {period_measurement:.6e} seconds")
-        tmu.tmu_abort()
+        with tmu.initiate_tmu():
+            period_measurement = tmu.tmu_fetch_averaged_measurement(10.0)
+            print(f"Period: {period_measurement:.6e} seconds")
 
         # ===================================================================
         # Measurement 2: Duty Cycle High
@@ -124,10 +123,9 @@ def main():
         tmu.tmu_edge_arm_source = "DUTPin1"
         tmu.tmu_edge_arm_source_event = nidigital.enums.TMUSourceEvent.VOH
         tmu.tmu_edge_arm_polarity = nidigital.enums.TMUPolarity.RISING
-        tmu.tmu_initiate()
-        duty_cycle_measurement = tmu.tmu_fetch_averaged_measurement(10.0)
-        print(f"Duty Cycle High: {duty_cycle_measurement:.6e} seconds")
-        tmu.tmu_abort()
+        with tmu.initiate_tmu():
+            duty_cycle_measurement = tmu.tmu_fetch_averaged_measurement(10.0)
+            print(f"Duty Cycle High: {duty_cycle_measurement:.6e} seconds")
 
         # ===================================================================
         # Measurement 3: Skew
@@ -159,10 +157,9 @@ def main():
         tmu.tmu_edge_arm_source = "DUTPin1"
         tmu.tmu_edge_arm_source_event = nidigital.enums.TMUSourceEvent.VOL
         tmu.tmu_edge_arm_polarity = nidigital.enums.TMUPolarity.RISING
-        tmu.tmu_initiate()
-        skew_measurement = tmu.tmu_fetch_averaged_measurement(10.0)
-        print(f"Skew: {skew_measurement:.6e} seconds")
-        tmu.tmu_abort()
+        with tmu.initiate_tmu():
+            skew_measurement = tmu.tmu_fetch_averaged_measurement(10.0)
+            print(f"Skew: {skew_measurement:.6e} seconds")
 
         session.pins[""].selected_function = nidigital.enums.SelectedFunction.DISCONNECT
 

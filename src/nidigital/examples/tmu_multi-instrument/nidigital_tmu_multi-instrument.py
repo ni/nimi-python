@@ -151,23 +151,13 @@ def main():
         # each device operates in parallel.
         print("\n--- Initiating measurements on both devices ---")
 
-        # Initiate TMU on device 1.
-        tmu1.tmu_initiate()
-
-        # Initiate TMU on device 2.
-        tmu2.tmu_initiate()
-
-        # Fetch measurement from device 1.
-        measurement1 = tmu1.tmu_fetch_averaged_measurement(10.0)
-        measurement2 = tmu2.tmu_fetch_averaged_measurement(10.0)
+        # Initiate the TMUs on device 1 and device 2. Both TMUs are aborted when
+        # the with block exits.
+        with tmu1.initiate_tmu(), tmu2.initiate_tmu():
+            measurement1 = tmu1.tmu_fetch_averaged_measurement(10.0)
+            measurement2 = tmu2.tmu_fetch_averaged_measurement(10.0)
         print(f"{tmu_context1} Period: {measurement1:.6e} seconds")
-
-        # Fetch measurement from device 2.
         print(f"{tmu_context2} Period: {measurement2:.6e} seconds")
-
-        # Abort both TMU acquisitions.
-        tmu1.tmu_abort()
-        tmu2.tmu_abort()
 
         # Disconnect all channels using programmable onboard switching.
         session.pins[""].selected_function = nidigital.enums.SelectedFunction.DISCONNECT

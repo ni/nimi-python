@@ -121,11 +121,10 @@ def main():
 
         # Initiate both TMUs back-to-back. By initiating both TMUs consecutively,
         # they begin acquiring measurements on the same signal nearly
-        # simultaneously.
-        immediate_tmu.tmu_initiate()
-        edge_tmu.tmu_initiate()
-        immediate_measurement = immediate_tmu.tmu_fetch_averaged_measurement(10.0)
-        edge_measurement = edge_tmu.tmu_fetch_averaged_measurement(10.0)
+        # simultaneously. Both TMUs are aborted when the with block exits.
+        with immediate_tmu.initiate_tmu(), edge_tmu.initiate_tmu():
+            immediate_measurement = immediate_tmu.tmu_fetch_averaged_measurement(10.0)
+            edge_measurement = edge_tmu.tmu_fetch_averaged_measurement(10.0)
 
         # The Immediate arm result may be positive or negative. A negative value
         # means the falling edge (stop) was detected before the rising edge
@@ -136,9 +135,6 @@ def main():
         # With Edge arm, the result is always positive because the arm event
         # guarantees the start event is captured before the stop event.
         print(f"Edge Arm (TMU1) - Duty Cycle High: {edge_measurement:.6e} seconds")
-
-        immediate_tmu.tmu_abort()
-        edge_tmu.tmu_abort()
 
         # Disconnect all channels using programmable onboard switching.
         session.pins[""].selected_function = nidigital.enums.SelectedFunction.DISCONNECT

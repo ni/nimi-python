@@ -90,18 +90,15 @@ def main():
         # within this time, the measurement fails.
         tmu.tmu_sample_timeout = 10.0
 
-        # Step 7: Initiate the TMU acquisition (non-blocking). The TMU begins
-        # looking for start/stop events immediately.
-        tmu.tmu_initiate()
-
-        # Step 8: Fetch the averaged measurement. This blocks until all
-        # configured samples have been acquired and averaged, or the timeout
-        # elapses. The result is in seconds.
-        period = tmu.tmu_fetch_averaged_measurement(10.0)
-        print(f"Period measurement: {period:.6e} seconds")
-
-        # Step 9: Abort the TMU acquisition and clean up.
-        tmu.tmu_abort()
+        # Step 7: Initiate the TMU acquisition (non-blocking) using a context
+        # manager. The TMU begins looking for start/stop events immediately and
+        # is aborted automatically when the with block exits.
+        with tmu.initiate_tmu():
+            # Step 8: Fetch the averaged measurement. This blocks until all
+            # configured samples have been acquired and averaged, or the timeout
+            # elapses. The result is in seconds.
+            period = tmu.tmu_fetch_averaged_measurement(10.0)
+            print(f"Period measurement: {period:.6e} seconds")
 
         # Disconnect all channels using programmable onboard switching.
         session.pins[""].selected_function = nidigital.enums.SelectedFunction.DISCONNECT
