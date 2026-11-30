@@ -79,8 +79,8 @@ def test_find_template_prefers_driver_template():
     nitclk = codegen.DRIVERS['nitclk']
 
     assert codegen._find_template(nitclk, 'session.py.mako') == nitclk.src_dir / 'templates' / 'session.py.mako'
-    assert codegen._find_template(nitclk, 'errors.py.mako') == codegen.TEMPLATE_DIR / 'errors.py.mako'
-    assert codegen._find_template(codegen.DRIVERS['nidmm'], 'session.py.mako') == codegen.TEMPLATE_DIR / 'session.py.mako'
+    assert codegen._find_template(nitclk, 'errors.py.mako') == codegen.TEMPLATES_DIR / 'errors.py.mako'
+    assert codegen._find_template(codegen.DRIVERS['nidmm'], 'session.py.mako') == codegen.TEMPLATES_DIR / 'session.py.mako'
 
 
 def test_custom_types_exist():

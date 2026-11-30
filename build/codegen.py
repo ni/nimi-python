@@ -22,7 +22,7 @@ from build.utilities import load_build
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 BUILD_HELPER_DIR = ROOT_DIR / 'build'
-TEMPLATE_DIR = BUILD_HELPER_DIR / 'templates'
+TEMPLATES_DIR = BUILD_HELPER_DIR / 'templates'
 GENERATED_DIR = ROOT_DIR / 'generated'
 DOCS_DIR = ROOT_DIR / 'docs'
 STATIC_DOCS_DIR = DOCS_DIR / '_static'
@@ -182,7 +182,7 @@ def _find_template(driver, template_name):
     driver_template = driver.src_dir / 'templates' / template_name
     if driver_template.exists():
         return driver_template
-    return TEMPLATE_DIR / template_name
+    return TEMPLATES_DIR / template_name
 
 
 def py_files_to_generate(driver):
@@ -329,14 +329,14 @@ def generate_driver(driver):
         generate_pb2_files(driver)
 
     for file_name in DEFAULT_PY_FILES_TO_COPY:
-        copy_file(TEMPLATE_DIR / file_name, driver.module_dir / file_name)
+        copy_file(TEMPLATES_DIR / file_name, driver.module_dir / file_name)
     for file_name in driver.custom_types:
         copy_file(driver.src_dir / 'custom_types' / file_name, driver.module_dir / file_name)
     for source in unit_test_files_to_copy(driver):
         copy_file(source, driver.module_dir / 'unit_tests' / source.name)
 
-    render_template(driver, TEMPLATE_DIR / 'setup.py.mako', driver.output_dir / 'setup.py')
-    render_template(driver, TEMPLATE_DIR / 'tox-system_tests.ini.mako', driver.output_dir / 'tox-system_tests.ini')
+    render_template(driver, TEMPLATES_DIR / 'setup.py.mako', driver.output_dir / 'setup.py')
+    render_template(driver, TEMPLATES_DIR / 'tox-system_tests.ini.mako', driver.output_dir / 'tox-system_tests.ini')
 
     if driver.has_docs:
         for file_name, template_name in doc_files_to_generate(driver):
