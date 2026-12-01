@@ -25,10 +25,15 @@ def example(resource_name, options, start_label='SPI_Pattern'):
         pattern_filename = os.path.join(dir, 'Pattern.digipat')
         session.load_pattern(pattern_filename)
 
-        # The returned dictionary maps each site number to its pass/fail result
-        site_pass_fail_results = session.burst_pattern(start_label=start_label)
-
-        session.selected_function = nidigital.SelectedFunction.DISCONNECT
+        try:
+            session.selected_function = nidigital.SelectedFunction.DIGITAL
+            session.start_label = start_label
+            with session.initiate():
+                session.wait_until_done()
+                # The returned dictionary maps each site number to its pass/fail result
+                site_pass_fail_results = session.get_site_pass_fail()
+        finally:
+            session.selected_function = nidigital.SelectedFunction.DISCONNECT
 
     for site, passed in site_pass_fail_results.items():
         print('Site {}: {}'.format(site, 'Pass' if passed else 'Fail'))
