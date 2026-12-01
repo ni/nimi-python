@@ -13,12 +13,9 @@ def example(resource_name, options, power_supply_voltage, test_input_voltages, c
         pin_map_filename = os.path.join(os.path.dirname(__file__), 'PinMap.pinmap')
         session.load_pin_map(pin_map_filename)
 
-        ppmu_pins = 'Power,Digital_In'
-        input_pins = 'Digital_In'
-        power_pins = 'Power'
-        ppmu_channels = session.channels[ppmu_pins]
-        input_channels = session.channels[input_pins]
-        power_channels = session.channels[power_pins]
+        ppmu_channels = session.channels[['Power', 'Digital_In']]
+        input_channels = session.channels['Digital_In']
+        power_channels = session.channels['Power']
 
         try:
             ppmu_channels.selected_function = nidigital.SelectedFunction.PPMU
