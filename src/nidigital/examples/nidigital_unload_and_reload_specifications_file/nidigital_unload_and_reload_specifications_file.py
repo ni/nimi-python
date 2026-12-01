@@ -73,23 +73,27 @@ def example(resource_name, options, x_spec_name, x_start, x_stop, x_steps, y_spe
         session.apply_levels_and_timing(levels_filename, timing_filename)
 
         total_bits = len(source_waveform_data) * SAMPLE_WIDTH
-        print('Start sweeping specifications')
-        print('Fraction of mismatched capture bits for each ({}, {}) pair:'.format(x_spec_name, y_spec_name))
-        for y_value in _sweep_values(y_start, y_stop, y_steps):
-            for x_value in _sweep_values(x_start, x_stop, x_steps):
-                # Only the specifications are unloaded, so reload only them; the levels and timing sheets are still loaded
-                session.unload_specifications(temp_spec_filename)
-                _update_specification_values(temp_spec_filename, {x_spec_name: x_value, y_spec_name: y_value})
-                session.load_specifications_levels_and_timing(specifications_file_paths=temp_spec_filename)
-                session.apply_levels_and_timing(levels_filename, timing_filename)
+        try:
+            session.selected_function = nidigital.SelectedFunction.DIGITAL
+            session.start_label = 'startdemo'
+            print('Start sweeping specifications')
+            print('Fraction of mismatched capture bits for each ({}, {}) pair:'.format(x_spec_name, y_spec_name))
+            for y_value in _sweep_values(y_start, y_stop, y_steps):
+                for x_value in _sweep_values(x_start, x_stop, x_steps):
+                    # Only the specifications are unloaded, so reload only them; the levels and timing sheets are still loaded
+                    session.unload_specifications(temp_spec_filename)
+                    _update_specification_values(temp_spec_filename, {x_spec_name: x_value, y_spec_name: y_value})
+                    session.load_specifications_levels_and_timing(specifications_file_paths=temp_spec_filename)
+                    session.apply_levels_and_timing(levels_filename, timing_filename)
 
-                session.burst_pattern(start_label='startdemo')
-                captured_waveforms = session.fetch_capture_waveform(CAPTURE_WAVEFORM_NAME, len(source_waveform_data))
-                for site_number, captured_waveform in captured_waveforms.items():
-                    mismatch_fraction = _count_mismatched_bits(source_waveform_data, captured_waveform) / total_bits
-                    print('Site {}: {}={:g}, {}={:g}: {:.4f}'.format(site_number, x_spec_name, x_value, y_spec_name, y_value, mismatch_fraction))
-
-        session.selected_function = nidigital.SelectedFunction.DISCONNECT
+                    with session.initiate():
+                        session.wait_until_done()
+                        captured_waveforms = session.fetch_capture_waveform(CAPTURE_WAVEFORM_NAME, len(source_waveform_data))
+                    for site_number, captured_waveform in captured_waveforms.items():
+                        mismatch_fraction = _count_mismatched_bits(source_waveform_data, captured_waveform) / total_bits
+                        print('Site {}: {}={:g}, {}={:g}: {:.4f}'.format(site_number, x_spec_name, x_value, y_spec_name, y_value, mismatch_fraction))
+        finally:
+            session.selected_function = nidigital.SelectedFunction.DISCONNECT
         print('Done sweeping specifications')
 
 
