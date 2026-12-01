@@ -27,28 +27,29 @@ def example(resource_name, options):
         try:
             session.write_sequencer_register(nidigital.SequencerRegister.REGISTER0, 100)
 
+            session.selected_function = nidigital.SelectedFunction.DIGITAL
+            session.start_label = 'new_pattern'
             print('Start bursting pattern')
-            session.burst_pattern(start_label='new_pattern', wait_until_done=False)
+            with session.initiate():
+                session.write_sequencer_register(nidigital.SequencerRegister.REGISTER1, 50)
+                register_value = session.read_sequencer_register(nidigital.SequencerRegister.REGISTER1)
 
-            session.write_sequencer_register(nidigital.SequencerRegister.REGISTER1, 50)
-            register_value = session.read_sequencer_register(nidigital.SequencerRegister.REGISTER1)
+                flag0_state = session.read_sequencer_flag(nidigital.SequencerFlag.FLAG0)
+                if session.simulate:
+                    # Simulated hardware does not update sequencer flag states.
+                    session.write_sequencer_flag(nidigital.SequencerFlag.FLAG1, True)
+                else:
+                    while not flag0_state:
+                        time.sleep(0.01)
+                        flag0_state = session.read_sequencer_flag(nidigital.SequencerFlag.FLAG0)
+                    input('Press Enter to write seqflag1 as True: ')
+                    session.write_sequencer_flag(nidigital.SequencerFlag.FLAG1, True)
 
-            flag0_state = session.read_sequencer_flag(nidigital.SequencerFlag.FLAG0)
-            if session.simulate:
-                # Simulated hardware does not update sequencer flag states.
-                session.write_sequencer_flag(nidigital.SequencerFlag.FLAG1, True)
-            else:
-                while not flag0_state:
-                    time.sleep(0.01)
-                    flag0_state = session.read_sequencer_flag(nidigital.SequencerFlag.FLAG0)
-                input('Press Enter to write seqflag1 as True: ')
-                session.write_sequencer_flag(nidigital.SequencerFlag.FLAG1, True)
+                flag0_state = session.read_sequencer_flag(nidigital.SequencerFlag.FLAG0)
+                flag1_state = session.read_sequencer_flag(nidigital.SequencerFlag.FLAG1)
+                print(f'reg1 value: {register_value}, seqflag0 state: {flag0_state}, seqflag1 state: {flag1_state}')
 
-            flag0_state = session.read_sequencer_flag(nidigital.SequencerFlag.FLAG0)
-            flag1_state = session.read_sequencer_flag(nidigital.SequencerFlag.FLAG1)
-            print(f'reg1 value: {register_value}, seqflag0 state: {flag0_state}, seqflag1 state: {flag1_state}')
-
-            session.wait_until_done()
+                session.wait_until_done()
         finally:
             session.selected_function = nidigital.SelectedFunction.DISCONNECT
     print('Done bursting pattern')
