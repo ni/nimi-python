@@ -40,14 +40,17 @@ def example(resource_name, options, samples_to_read, pin_list, capture_waveform_
             else:
                 raise ValueError('Unsupported capture waveform type: {}'.format(capture_waveform_type))
 
+            session.selected_function = nidigital.SelectedFunction.DIGITAL
+            session.start_label = 'new_pattern'
             print('Start bursting pattern')
-            session.burst_pattern(start_label='new_pattern')
+            with session.initiate():
+                session.wait_until_done()
 
-            waveforms = session.fetch_capture_waveform(waveform_name=WAVEFORM_NAME, samples_to_read=samples_to_read)
-            captured_waveforms = {site: list(data) for site, data in waveforms.items()}
-            print('Captured data:')
-            for site, samples in sorted(captured_waveforms.items()):
-                print('Site {} ({} samples): {}'.format(site, len(samples), samples))
+                waveforms = session.fetch_capture_waveform(waveform_name=WAVEFORM_NAME, samples_to_read=samples_to_read)
+                captured_waveforms = {site: list(data) for site, data in waveforms.items()}
+                print('Captured data:')
+                for site, samples in sorted(captured_waveforms.items()):
+                    print('Site {} ({} samples): {}'.format(site, len(samples), samples))
         finally:
             session.pins[pin_list].selected_function = nidigital.SelectedFunction.DISCONNECT
 
