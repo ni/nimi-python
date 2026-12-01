@@ -3,6 +3,15 @@ Examples
 
 `You can download all nidigital examples for latest version here <https://github.com/ni/nimi-python/releases/download/nidigital-1.5.0/nidigital_examples.zip>`_
 
+nidigital_burst_with_conditional_trigger.py
+-------------------------------------------
+
+.. literalinclude:: ../../src/nidigital/examples/nidigital_burst_with_conditional_trigger/nidigital_burst_with_conditional_trigger.py
+   :language: python
+   :linenos:
+   :encoding: utf8
+   :caption: `(nidigital_burst_with_conditional_trigger.py) <https://github.com/ni/nimi-python/blob/master/src/nidigital/examples/nidigital_burst_with_conditional_trigger/nidigital_burst_with_conditional_trigger.py>`_
+
 nidigital_burst_with_start_trigger.py
 -------------------------------------
 
@@ -29,15 +38,6 @@ nidigital_load_sheets_and_burst.py
    :linenos:
    :encoding: utf8
    :caption: `(nidigital_load_sheets_and_burst.py) <https://github.com/ni/nimi-python/blob/master/src/nidigital/examples/nidigital_load_sheets_and_burst/nidigital_load_sheets_and_burst.py>`_
-
-nidigital_burst_with_conditional_trigger.py
--------------------------------------------
-
-.. literalinclude:: ../../src/nidigital/examples/nidigital_burst_with_conditional_trigger/nidigital_burst_with_conditional_trigger.py
-   :language: python
-   :linenos:
-   :encoding: utf8
-   :caption: `(nidigital_burst_with_conditional_trigger.py) <https://github.com/ni/nimi-python/blob/master/src/nidigital/examples/nidigital_burst_with_conditional_trigger/nidigital_burst_with_conditional_trigger.py>`_
 
 nidigital_ppmu_source_and_measure.py
 ------------------------------------
