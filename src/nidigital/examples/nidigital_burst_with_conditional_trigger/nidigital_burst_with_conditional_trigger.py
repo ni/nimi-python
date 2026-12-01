@@ -33,23 +33,20 @@ def example(resource_name, options, trigger_type, trigger_source, trigger_edge, 
             conditional_trigger.digital_edge_conditional_jump_trigger_edge = trigger_edge
 
         try:
+            session.selected_function = nidigital.SelectedFunction.DIGITAL
+            session.start_label = 'new_pattern'
             print('Start bursting pattern')
-            if trigger_type == nidigital.TriggerType.SOFTWARE:
-                # Start the burst without blocking so the software conditional trigger can be sent
-                session.burst_pattern(start_label='new_pattern', wait_until_done=False)
-                if not send_software_trigger:
-                    print('Pattern burst stopped without sending a software trigger')
-                    return
+            # initiate() starts the burst without blocking and aborts it on exit
+            with session.initiate():
+                if trigger_type == nidigital.TriggerType.SOFTWARE:
+                    if not send_software_trigger:
+                        print('Pattern burst stopped without sending a software trigger')
+                        return
 
-                session.send_software_edge_trigger(nidigital.SoftwareTrigger.CONDITIONAL_JUMP, trigger_identifier)
+                    session.send_software_edge_trigger(nidigital.SoftwareTrigger.CONDITIONAL_JUMP, trigger_identifier)
                 session.wait_until_done()
-            else:
-                session.burst_pattern(start_label='new_pattern')
         finally:
-            try:
-                session.abort()
-            finally:
-                session.selected_function = nidigital.SelectedFunction.DISCONNECT
+            session.selected_function = nidigital.SelectedFunction.DISCONNECT
     print('Done bursting pattern')
 
 
