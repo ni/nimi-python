@@ -13,12 +13,9 @@ def example(resource_name, options, force_current, high_limit, low_limit):
         pin_map_filename = os.path.join(os.path.dirname(__file__), 'PinMap.pinmap')
         session.load_pin_map(pin_map_filename)
 
-        all_pins = 'All_Pins'
-        power_pins = 'Power'
-        continuity_pins = 'Digital_In,Digital_Out'
-        all_channels = session.channels[all_pins]
-        power_channels = session.channels[power_pins]
-        continuity_channels = session.channels[continuity_pins]
+        all_channels = session.channels['All_Pins']
+        power_channels = session.channels['Power']
+        continuity_channels = session.channels[['Digital_In', 'Digital_Out']]
 
         try:
             all_channels.selected_function = nidigital.SelectedFunction.PPMU
