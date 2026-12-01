@@ -46,10 +46,14 @@ def example(resource_name, options, source_waveform_type='PARALLEL', data_mappin
                 # The bundled pin map has two sites; both use the same example data.
                 session.write_source_waveform_site_unique(waveform_name, {0: samples, 1: samples})
 
-        print('Start bursting pattern')
-        session.burst_pattern(start_label=start_label)
-
-        session.selected_function = nidigital.SelectedFunction.DISCONNECT
+        try:
+            session.selected_function = nidigital.SelectedFunction.DIGITAL
+            session.start_label = start_label
+            print('Start bursting pattern')
+            with session.initiate():
+                session.wait_until_done()
+        finally:
+            session.selected_function = nidigital.SelectedFunction.DISCONNECT
     print('Done bursting pattern')
 
 
