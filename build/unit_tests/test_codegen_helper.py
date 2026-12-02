@@ -1382,7 +1382,7 @@ def test_get_context_managers_multiple():
                 'abort_function': 'Abort',
             },
             {
-                'task': 'generation',
+                'task': 'waveform generation',
                 'initiate_function': 'InitiateGeneration',
                 'abort_function': 'AbortGeneration',
                 'method_name': 'initiate_generation',
@@ -1390,7 +1390,7 @@ def test_get_context_managers_multiple():
         ],
     }
     context_managers = get_context_managers(_context_manager_functions(), config)
-    assert [cm['class_name'] for cm in context_managers] == ['_Acquisition', '_Generation']
+    assert [cm['class_name'] for cm in context_managers] == ['_Acquisition', '_WaveformGeneration']
     assert [cm['method_name'] for cm in context_managers] == ['initiate', 'initiate_generation']
     assert [cm['initiate'] for cm in context_managers] == ['_initiate', '_initiate_generation']
     assert [cm['abort'] for cm in context_managers] == ['abort', 'abort_generation']
