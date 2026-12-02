@@ -48,6 +48,11 @@ def camelcase_to_snakecase(camelcase_string):
     return re.sub('([a-z])([A-Z])', r'\1_\2', s1).lower()
 
 
+def phrase_to_pascalcase(phrase):
+    '''Converts a space-separated phrase to PascalCase'''
+    return "".join(word.title() for word in phrase.split())
+
+
 # TODO(marcoskirsch): not being used
 def function_to_method_name(f):
     '''Returns an appropriate session method name for a given function'''
