@@ -1,14 +1,23 @@
 # -*- coding: utf-8 -*-
-# This file is generated from NI-Digital Pattern Driver API metadata version 27.0.0d72
+# This file is generated from NI-Digital Pattern Driver API metadata version 27.0.0d117
 config = {
-    'api_version': '27.0.0d72',
+    'api_version': '27.0.0d117',
     'c_function_prefix': 'niDigital_',
     'close_function': 'close',
-    'context_manager_name': {
-        'abort_function': 'Abort',
-        'initiate_function': 'Initiate',
-        'task': 'burst'
-    },
+    'context_manager_name': [
+        {
+            'abort_function': 'Abort',
+            'initiate_function': 'Initiate',
+            'method_name': 'initiate',
+            'task': 'burst'
+        },
+        {
+            'abort_function': 'TMU_Abort',
+            'initiate_function': 'TMU_Initiate',
+            'method_name': 'initiate_tmu',
+            'task': 'time measurement'
+        }
+    ],
     'custom_types': [
         {
             'ctypes_type': 'struct_InternalPattern',

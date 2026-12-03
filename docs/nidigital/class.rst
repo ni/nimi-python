@@ -1999,6 +1999,31 @@ initiate
 
 
 
+initiate_tmu
+------------
+
+    .. py:currentmodule:: nidigital.Session
+
+    .. py:method:: initiate_tmu()
+
+            Initiates a time measurement acquisition for the specified TMU. Applies the current TMU settings, clears previous data, and prepares the TMU to capture start and stop events. This method returns immediately and does not block. Do not call this method while an acquisition is already active on the specified TMU. Call %method{tmu abort} first to stop an active acquisition. You must configure %property{tmu start source}, %property{tmu stop source}, and %property{tmu enabled} before calling this method.
+
+            
+
+            .. note:: This method will return a Python context manager that will initiate on entering and abort on exit.
+
+
+            .. tip:: This method can be called on specific time_measurement_units within your :py:class:`nidigital.Session` instance.
+                Use Python index notation on the repeated capabilities container time_measurement_units to specify a subset,
+                and then call this method on the result.
+
+                Example: :py:meth:`my_session.time_measurement_units[ ... ].initiate_tmu`
+
+                To call the method on all time_measurement_units, you can call it directly on the :py:class:`nidigital.Session`.
+
+                Example: :py:meth:`my_session.initiate_tmu`
+
+
 is_done
 -------
 
@@ -2641,29 +2666,6 @@ tmu_get_disabled_tmu_contexts
 
                     
 
-
-
-tmu_initiate
-------------
-
-    .. py:currentmodule:: nidigital.Session
-
-    .. py:method:: tmu_initiate()
-
-            Initiates a time measurement acquisition for the specified TMU. Applies the current TMU settings, clears previous data, and prepares the TMU to capture start and stop events. This method returns immediately and does not block. Do not call this method while an acquisition is already active on the specified TMU. Call %method{tmu abort} first to stop an active acquisition. You must configure %property{tmu start source}, %property{tmu stop source}, and %property{tmu enabled} before calling this method.
-
-            
-
-
-            .. tip:: This method can be called on specific time_measurement_units within your :py:class:`nidigital.Session` instance.
-                Use Python index notation on the repeated capabilities container time_measurement_units to specify a subset,
-                and then call this method on the result.
-
-                Example: :py:meth:`my_session.time_measurement_units[ ... ].tmu_initiate`
-
-                To call the method on all time_measurement_units, you can call it directly on the :py:class:`nidigital.Session`.
-
-                Example: :py:meth:`my_session.tmu_initiate`
 
 
 unload_all_patterns

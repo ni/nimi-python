@@ -32,6 +32,18 @@ class _Burst(object):
         self._session.abort()
 
 
+class _TimeMeasurement(object):
+    def __init__(self, session):
+        self._session = session
+        self._session.tmu_initiate()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        self._session.tmu_abort()
+
+
 # From https://stackoverflow.com/questions/5929107/decorators-with-parameters
 def ivi_synchronized(f):
     @wraps(f)
@@ -1587,6 +1599,27 @@ class _SessionBase(object):
         if self._is_frozen and key not in dir(self):
             raise AttributeError("'{0}' object has no attribute '{1}'".format(type(self).__name__, key))
         object.__setattr__(self, key, value)
+
+    def initiate_tmu(self):
+        '''initiate_tmu
+
+        Initiates a time measurement acquisition for the specified TMU. Applies the current TMU settings, clears previous data, and prepares the TMU to capture start and stop events. This method returns immediately and does not block. Do not call this method while an acquisition is already active on the specified TMU. Call %method{tmu abort} first to stop an active acquisition. You must configure %property{tmu start source}, %property{tmu stop source}, and %property{tmu enabled} before calling this method.
+
+        Note:
+        This method will return a Python context manager that will initiate on entering and abort on exit.
+
+        Tip:
+        This method can be called on specific time_measurement_units within your :py:class:`nidigital.Session` instance.
+        Use Python index notation on the repeated capabilities container time_measurement_units to specify a subset,
+        and then call this method on the result.
+
+        Example: :py:meth:`my_session.time_measurement_units[ ... ].initiate_tmu`
+
+        To call the method on all time_measurement_units, you can call it directly on the :py:class:`nidigital.Session`.
+
+        Example: :py:meth:`my_session.initiate_tmu`
+        '''
+        return _TimeMeasurement(self)
 
     ''' These are code-generated '''
 

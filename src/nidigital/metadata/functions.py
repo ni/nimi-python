@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# This file is generated from NI-Digital Pattern Driver API metadata version 27.0.0d72
+# This file is generated from NI-Digital Pattern Driver API metadata version 27.0.0d117
 functions = {
     'Abort': {
         'documentation': {
@@ -3800,6 +3800,7 @@ functions = {
         'returns': 'ViStatus'
     },
     'TMU_Initiate': {
+        'codegen_method': 'private',
         'documentation': {
             'description': 'Initiates a time measurement acquisition for the specified TMU. Applies the current TMU settings, clears previous data, and prepares the TMU to capture start and stop events. This function returns immediately and does not block. Do not call this function while an acquisition is already active on the specified TMU. Call %function{tmu abort} first to stop an active acquisition. You must configure %attribute{tmu start source}, %attribute{tmu stop source}, and %attribute{tmu enabled} before calling this function.\n'
         },
