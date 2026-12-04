@@ -21,12 +21,11 @@ In order to have the ability to build and run the tests you will need a few thin
 
 ### Windows:
 
-- Install and enable [Windows Subsystem for Linux](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide)
-- Install the following in **Windows Subsystem for Linux**:
-  - GNU Make: ``sudo apt-get install make``
-  - zip: ``sudo apt-get install zip``
-  - 64-bit [Python](https://www.python.org/downloads/)
-    -- Use the version that `build_test` uses. See `envlist` definition in [tox.ini](./tox.ini)
+- Install 64-bit [Python](https://www.python.org/downloads/)
+  - Use the version that `build_test` uses. See `envlist` definition in [tox.ini](./tox.ini)
+
+  If you use pyenv-win, make sure the required interpreters are available.
+  Any version listed when you run `pyenv versions` is available.
 
 ### macOS:
 
@@ -42,9 +41,14 @@ In order to have the ability to build and run the tests you will need a few thin
 
 ### All:
 
-Once your system has been setup with the above, install required additional Python modules using PyPI.
+Install tox using your Python package manager. For example:
 
-        sudo pip install pytest tox --upgrade
+    Windows: py -m pip install --upgrade tox
+    macOS/Linux: python3 -m pip install --user --upgrade tox
+
+Tox installs the dependencies for each environment. Install any additional Python versions listed in `envlist` if you want tox to run those test environments; missing interpreters are skipped.
+
+If you install tox with pipx, make sure its virtual environment uses a Python version supported by this project. If tox was installed while an older pyenv version was selected, uninstall and reinstall tox after selecting a supported version.
 
 
 Building **[`nimi-python`](https://github.com/ni/nimi-python)**
@@ -77,6 +81,18 @@ Building **[`nimi-python`](https://github.com/ni/nimi-python)**
 1. To clean everything and start fresh
 
         tox -e clean
+
+1. To generate the code for a subset of the Python bindings, pass arguments to the code generator through `tox`. For example:
+
+        tox -e py312-codegen -- --driver nidmm --driver nitclk
+
+    You can bypass `tox` and run the code generator directly if for some reason you prefer it.
+    In order to do this, you must install all dependencies as listed in the `deps` section of
+    [tox.ini](./tox.ini); then run:
+
+        `python -m build.codegen generate [--driver DRIVER ...]`
+
+    The code generator also supports `clean` and `installers` commands. Use `--help` for details.
 
 
 Updating submodules
