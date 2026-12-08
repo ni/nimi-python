@@ -26,11 +26,13 @@ def example(resource_name, channel_names, options, vertical_range, scalar_measur
             channels.read(num_samples=record_length, timeout=5.0)
             stats = channels.fetch_measurement_stats(niscope.ScalarMeasurement[scalar_measurement])
             acquisition_count += 1
-            print(f'Acquisition {acquisition_count}: {scalar_measurement}')
             for stat in stats:
-                print(stat)
+                print(f'Acquisition {acquisition_count}, channel {stat.channel}: {scalar_measurement} = {stat.result:,.6g}')
 
-        print('Completed {} acquisitions.'.format(acquisition_count))
+        print('Completed {} acquisitions. Final statistics:'.format(acquisition_count))
+        for stat in stats:
+            print(f'Channel {stat.channel}:')
+            print(stat)
 
 
 def _main(argsv):
