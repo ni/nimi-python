@@ -24,6 +24,49 @@ def test_populate_samples_info():
         assert waveform_infos[i].samples == expected[i]
 
 
+@pytest.mark.parametrize("from_data", [False, True])
+def test_waveform_info_read_only_properties(from_data):
+    values = {
+        "absolute_initial_x": 1.0,
+        "relative_initial_x": 2.0,
+        "x_increment": 3.0,
+        "offset": 4.0,
+        "gain": 5.0,
+    }
+    if from_data:
+        data = niscope.waveform_info.struct_niScope_wfmInfo(actual_samples=2, reserved1=6.0, reserved2=7.0, **values)
+        info = niscope.waveform_info.WaveformInfo(data=data)
+        assert info._actual_samples == 2
+    else:
+        info = niscope.waveform_info.WaveformInfo(reserved1=6.0, reserved2=7.0, **values)
+        assert info._actual_samples is None
+
+    assert info.reserved1 == 6.0
+    assert info.reserved2 == 7.0
+    values.update(channel=None, record=None, samples=None)
+    for name, value in values.items():
+        assert getattr(info, name) == value
+        with pytest.raises(AttributeError):
+            setattr(info, name, value)
+
+
+def test_waveform_info_populated_samples_preserve_buffer_view():
+    info = niscope.waveform_info.WaveformInfo(
+        data=niscope.waveform_info.struct_niScope_wfmInfo(actual_samples=2)
+    )
+    samples = array.array('d', [1, 2, 3])
+    niscope.waveform_info._populate_samples_info([info], memoryview(samples), 3)
+    niscope.waveform_info._populate_channel_and_record_info([info], [""], [0])
+
+    assert info.samples.tolist() == [1, 2], "Samples should be truncated to actual_samples"
+    samples[0] = 9
+    assert info.samples[0] == 9
+    assert info.channel == ""
+    assert info.record == 0
+    assert repr(info) == "WaveformInfo(absolute_initial_x=0.0, relative_initial_x=0.0, x_increment=0.0, offset=0.0, gain=0.0)"
+    assert "Waveform Length     : 2\n" in str(info)
+
+
 @pytest.mark.parametrize("info_type", [niscope.waveform_info.WaveformInfo, niscope.measurement_stats.MeasurementStats])
 def test_populate_channel_and_record_info(info_type):
     waveform_infos = []
