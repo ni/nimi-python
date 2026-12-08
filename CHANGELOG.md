@@ -1911,6 +1911,7 @@
   - Added the `niscope_digital_filtering.py` example.
   - Added the `niscope_external_clocking.py` example.
   - Added the `niscope_multi_record.py` example.
+  - Added read-only properties to the `MeasurementStats` class
 - Changed
 - Removed
 

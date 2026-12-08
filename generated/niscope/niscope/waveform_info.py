@@ -73,6 +73,10 @@ class WaveformInfo:
         self.record = None
         self.samples = None
 
+    def _set_channel_and_record(self, channel, record):
+        self.channel = channel
+        self.record = record
+
     def __repr__(self):
         parameter_list = [
             f'absolute_initial_x={self.absolute_initial_x}',
@@ -143,6 +147,5 @@ def _populate_channel_and_record_info(waveform_infos, channels, records):
     i = 0
     for record in records:
         for channel in channels:
-            waveform_infos[i].channel = channel
-            waveform_infos[i].record = record
+            waveform_infos[i]._set_channel_and_record(channel, record)
             i += 1

@@ -1,5 +1,8 @@
 import array
+
+import niscope.measurement_stats
 import niscope.waveform_info
+import pytest
 
 
 def test_populate_samples_info():
@@ -21,10 +24,11 @@ def test_populate_samples_info():
         assert waveform_infos[i].samples == expected[i]
 
 
-def test_populate_channel_and_record_info():
+@pytest.mark.parametrize("info_type", [niscope.waveform_info.WaveformInfo, niscope.measurement_stats.MeasurementStats])
+def test_populate_channel_and_record_info(info_type):
     waveform_infos = []
     for i in range(6):
-        waveform_infos.append(niscope.waveform_info.WaveformInfo())
+        waveform_infos.append(info_type())
 
     channels = ["Dev1/4", "Dev2/2"]
     records = [0, 1, 2]
@@ -36,3 +40,38 @@ def test_populate_channel_and_record_info():
     for i in range(len(waveform_infos)):
         assert waveform_infos[i].channel == expected_channels[i]
         assert waveform_infos[i].record == expected_records[i]
+
+
+def test_measurement_stats_read_only_properties():
+    stats = niscope.measurement_stats.MeasurementStats(1.0, 2.0, 3.0, 4.0, 5.0, 6)
+    expected = {
+        "result": 1.0,
+        "mean": 2.0,
+        "stdev": 3.0,
+        "min_val": 4.0,
+        "max_val": 5.0,
+        "num_in_stats": 6,
+        "channel": None,
+        "record": None,
+    }
+    for name, value in expected.items():
+        assert getattr(stats, name) == value
+        with pytest.raises(AttributeError):
+            setattr(stats, name, value)
+
+
+def test_measurement_stats_representation_after_population():
+    stats = niscope.measurement_stats.MeasurementStats(1.0, 2.0, 3.0, 4.0, 5.0, 6)
+    niscope.waveform_info._populate_channel_and_record_info([stats], [""], [0])
+
+    assert repr(stats) == "MeasurementStats(result=1.0, mean=2.0, stdev=3.0, min_val=4.0, max_val=5.0, num_in_stats=6)"
+    assert str(stats) == (
+        "Channel             : \n"
+        "Record              : 0\n"
+        "Result              : 1\n"
+        "Mean                : 2\n"
+        "Standard Deviation  : 3\n"
+        "Minimum Value       : 4\n"
+        "Maximum Value       : 5\n"
+        "Number in Stats     : 6\n"
+    )
