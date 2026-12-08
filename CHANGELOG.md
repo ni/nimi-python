@@ -1770,6 +1770,7 @@
 - Added
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
 - Changed
+  - Removed non-existent `get_error` method from the documentation
 - Removed
 
 #### [nirfsg] 1.2.0 - 2026-07-29

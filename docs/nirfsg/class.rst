@@ -1276,52 +1276,6 @@ get_deembedding_sparameters
 
 
 
-get_error
----------
-
-    .. py:currentmodule:: nirfsg.Session
-
-    .. py:method:: get_error()
-
-            Retrieves and then clears the IVI error information for the session or the current execution thread.
-
-            **Supported Devices** : PXI-5610, PXIe-5611, PXIe-5644/5645/5646, PXI/PXIe-5650/5651/5652, PXIe-5653/5654/5654 with PXIe-5696, PXI-5670/5671, PXIe-5672/5673/5673E, PXIe-5820/5840/5841/5842/5860
-
-            
-
-            .. note:: If the **bufferSize** parameter is 0, this method does not clear the error information. By passing 0 to the **bufferSize** parameter, you can determine the buffer size required to obtain the entire :py:attr:`nirfsg.Session.ERROR_DESCRIPTION` string. You can then call this method again with a sufficiently large buffer. If you specify a valid IVI session for the :py:attr:`nirfsg.Session.VI` parameter, this method retrieves and clears the error information for the session. If you pass VI_NULL for the :py:attr:`nirfsg.Session.VI` parameter, this method retrieves and clears the error information for the current execution thread. If the :py:attr:`nirfsg.Session.VI` parameter is an invalid session, this method does nothing and returns an error. Normally, the error information describes the first error that occurred since the user last called this method or the :py:meth:`nirfsg.Session.ClearError` method.
-
-            .. note:: One or more of the referenced methods are not in the Python API for this driver.
-
-            .. note:: One or more of the referenced properties are not in the Python API for this driver.
-
-
-
-            :rtype: tuple (error_code, error_description)
-
-                WHERE
-
-                error_code (int): 
-
-
-                    Returns the error code for the session or execution thread. If you pass 0 for the **BufferSize** parameter, you can pass VI_NULL for this parameter.
-
-                    
-
-
-                error_description (str): 
-
-
-                    Returns the :py:attr:`nirfsg.Session.ERROR_DESCRIPTION` for the IVI session or execution thread.
-
-                    If there is no description, the method returns an empty string. The buffer must contain at least as many elements as the value you specify with the **bufferSize** parameter. If the :py:attr:`nirfsg.Session.ERROR_DESCRIPTION`, including the terminating NULL byte, contains more bytes than you indicate with the **bufferSize** parameter, the method copies **bufferSize** - 1 bytes into the buffer, places an ASCII NULL byte at the end of the buffer, and returns the buffer size you must pass to get the entire value. For example, if the value is 123456 and the buffer size is 4, the method places 123 into the buffer and returns 7. If you pass 0, you can pass VI_NULL for this parameter.
-
-                    
-
-                    .. note:: One or more of the referenced properties are not in the Python API for this driver.
-
-
-
 get_ext_cal_last_date_and_time
 ------------------------------
 
