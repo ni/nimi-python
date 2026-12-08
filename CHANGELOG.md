@@ -558,6 +558,7 @@
 #### [nidigital] Unreleased
 - Added
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
+  - Added the `nidigital_load_sheets_and_burst.py` example.
 - Changed
 - Removed
 
@@ -1907,8 +1908,10 @@
 #### [niscope] Unreleased
 - Added
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
+  - Added the `niscope_digital_filtering.py` example.
   - Added the `niscope_external_clocking.py` example.
   - Added the `niscope_measurement_library.py` example.
+  - Added the `niscope_multi_record.py` example.
 - Changed
 - Removed
 
