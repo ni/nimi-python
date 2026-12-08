@@ -14,7 +14,7 @@ def example(resource_name, options, channel, vertical_range, num_records):
         session.configure_trigger_immediate()
         with session.initiate():
             # Wait for num_records to be acquired, then return their waveforms.
-            # Ref niscope_fetch_into.py to know about performance improvements.
+            # Refer to niscope_fetch_into.py, if fetch performance is a concern.
             waveforms = session.channels[channel].fetch(num_records=num_records)
 
     print(f'Acquired {num_records} records, returning {len(waveforms)} waveforms.')
