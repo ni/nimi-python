@@ -2,6 +2,7 @@ import builtins
 
 from .documentation_snippets import initiate_function_def_for_doc
 from .helper import get_array_type_for_api_type
+from .helper import phrase_to_pascalcase
 from .metadata_filters import filter_parameters
 from .metadata_filters import get_context_manager_configs
 from .metadata_find import find_custom_type
@@ -597,7 +598,7 @@ def get_context_managers(functions, config):
     for context_manager in get_context_manager_configs(config):
         initiate_function = functions[context_manager['initiate_function']]
         context_managers.append({
-            'class_name': '_' + context_manager['task'].title(),
+            'class_name': '_' + phrase_to_pascalcase(context_manager['task']),
             'method_name': context_manager.get('method_name', 'initiate'),
             'initiate': initiate_function['python_name'],
             'abort': functions[context_manager['abort_function']]['python_name'],
