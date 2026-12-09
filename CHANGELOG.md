@@ -57,6 +57,7 @@
   - `nidcpower_sink_dc_voltage_with_output_resistance.py` example
 - Changed
 - Removed
+  - Python 3.10 Support
 
 #### [nidcpower] 1.6.0 - 2026-07-30
 - Added
@@ -561,6 +562,7 @@
   - Added the `nidigital_load_sheets_and_burst.py` example.
 - Changed
 - Removed
+  - Python 3.10 Support
 
 #### [nidigital] 1.5.0 - 2026-07-30
 - Added
@@ -814,6 +816,7 @@
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
 - Changed
 - Removed
+  - Python 3.10 Support
 
 #### [nidmm] 1.5.0 - 2026-07-30
 - Added
@@ -1139,6 +1142,7 @@
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
 - Changed
 - Removed
+  - Python 3.10 Support
 
 #### [nifgen] 1.5.0 - 2026-07-30
 - Added
@@ -1523,6 +1527,7 @@
 - Added
 - Changed
 - Removed
+  - Python 3.10 Support
 
 #### [nimodinst] 1.5.0 - 2026-07-30
 - Added
@@ -1754,6 +1759,7 @@
 - Changed
 - Removed
   - Removed invalid enum value `None` from enum `LoSource`
+  - Python 3.10 Support
 
 #### [nirfsa] 1.0.0 - 2026-08-20
 - Added
@@ -1772,6 +1778,7 @@
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
 - Changed
 - Removed
+  - Python 3.10 Support
 
 #### [nirfsg] 1.2.0 - 2026-07-29
 - Added
@@ -1915,6 +1922,7 @@
   - Added the `niscope_multi_record.py` example.
 - Changed
 - Removed
+  - Python 3.10 Support
 
 #### [niscope] 1.5.0 - 2026-07-30
 - Added
@@ -2362,6 +2370,7 @@
 - Added
 - Changed
 - Removed
+  - Python 3.10 Support
 
 #### [nise] 1.5.0 - 2026-07-30
 - Added
@@ -2527,6 +2536,7 @@
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
 - Changed
 - Removed
+  - Python 3.10 Support
 
 #### [niswitch] 1.5.0 - 2026-07-30
 - Added
@@ -2786,6 +2796,7 @@
 - Added
 - Changed
 - Removed
+  - Python 3.10 Support
 
 #### [nitclk] 1.5.0 - 2026-07-30
 - Added

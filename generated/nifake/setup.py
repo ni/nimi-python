@@ -29,7 +29,7 @@ setup(
     license='MIT',
     include_package_data=True,
     packages=['nifake'],
-    python_requires='>=3.10',
+    python_requires='>=3.11',
     install_requires=[
         'hightime>=0.2.0',
         'nitclk',
@@ -52,7 +52,6 @@ setup(
         "Operating System :: Microsoft :: Windows",
         "Operating System :: POSIX",
         "Programming Language :: Python :: 3",
-        "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
         "Programming Language :: Python :: 3.13",
