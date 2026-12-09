@@ -42,24 +42,19 @@ def example(resource_name, options, waveforms, gain, offset, gen_time):
         with session.initiate():
             print('Generating sequence for {} seconds:'.format(gen_time))
             for waveform_type, amplitude, number_of_points in waveforms:
-                print('  {:<10} amplitude {:<5} {} points'.format(waveform_type, amplitude, number_of_points))
+                print(f'  {waveform_type:<10}, amplitude {amplitude:<5}, {number_of_points} points')
             time.sleep(gen_time)
 
 
 def _main(argsv):
     parser = argparse.ArgumentParser(description='Continuously generates an arbitrary sequence of waveforms.', formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     parser.add_argument('-n', '--resource-name', default='PXI1Slot2', help='Resource name of an NI arbitrary waveform generator.')
-    parser.add_argument('-w', '--waveform', nargs=3, action='append', metavar=('TYPE', 'AMPLITUDE', 'POINTS'), help='Sequence entry: type, normalized peak amplitude (-1 to 1), and point count. Repeat in output order; supplied entries replace the defaults. Types: {}. Default sequence: {}'.format(', '.join(WAVEFORM_SHAPES), ', '.join('{} {} {}'.format(*waveform) for waveform in DEFAULT_WAVEFORMS)))
     parser.add_argument('-g', '--gain', default=1.0, type=float, help='Gain')
     parser.add_argument('-o', '--offset', default=0.0, type=float, help='DC offset (V)')
     parser.add_argument('-t', '--time', default=5.0, type=float, help='Generation time (s)')
     parser.add_argument('-op', '--option-string', default='', type=str, help='Option string')
     args = parser.parse_args(argsv)
-    waveforms = [(w_type.upper(), float(amplitude), int(points)) for w_type, amplitude, points in args.waveform or DEFAULT_WAVEFORMS]
-    for waveform_type, _, _ in waveforms:
-        if waveform_type not in WAVEFORM_SHAPES:
-            parser.error('Unsupported waveform type {}. Choose from {}.'.format(waveform_type, ', '.join(WAVEFORM_SHAPES)))
-    example(args.resource_name, args.option_string, waveforms, args.gain, args.offset, args.time)
+    example(args.resource_name, args.option_string, DEFAULT_WAVEFORMS, args.gain, args.offset, args.time)
 
 
 def main():
