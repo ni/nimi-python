@@ -45,13 +45,13 @@ jobs:
             - niswitch
       steps:
         - name: checkout repository
-          uses: actions/checkout@v3
+          uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
         - name: execute system tests
           uses: ./.github/actions/windows
           with:
             module_name: ${{ matrix.module_name }}
         - name: upload coverage
-          uses: codecov/codecov-action@v3
+          uses: codecov/codecov-action@ab904c41d6ece82784817410c45d8b8c02684457 # v3.1.6
           with:
             # See ../PUBLIC_CODECOV_TOKEN_README.md
             token: 4c58f03d-b74c-489a-889a-ab0a77b7809f
