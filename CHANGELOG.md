@@ -1137,6 +1137,7 @@
 - Added
   - Added the `nifgen_basic_arb_sequence.py` example.
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
+  - Added the `nifgen_sweep_generator.py` example.
 - Changed
 - Removed
 
