@@ -42,7 +42,7 @@ jobs:
           - nitclk
     steps:
       - name: checkout repository
-        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
       - name: execute system tests
         uses: ./.github/actions/linux
         with:
