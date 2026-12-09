@@ -53,6 +53,7 @@
 
 #### [nidcpower] Unreleased
 - Added
+  - Python 3.15 Support
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
   - `nidcpower_sink_dc_voltage_with_output_resistance.py` example
 - Changed
@@ -558,6 +559,7 @@
 
 #### [nidigital] Unreleased
 - Added
+  - Python 3.15 Support
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
   - Added the `nidigital_load_sheets_and_burst.py` example.
 - Changed
@@ -802,6 +804,7 @@
 
 #### [nidmm] Unreleased
 - Added
+  - Python 3.15 Support
   - Added the `nidmm_measure_ac_volts.py` example.
   - Added the `nidmm_max_dc_reading_rate_at_7_5_digits.py` example.
   - Added the `nidmm_cont_acq_chart_multiple_samples.py` example.
@@ -1138,6 +1141,7 @@
 
 #### [nifgen] Unreleased
 - Added
+  - Python 3.15 Support
   - Added the `nifgen_basic_arb_sequence.py` example.
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
 - Changed
@@ -1525,6 +1529,7 @@
 
 #### [nimodinst] Unreleased
 - Added
+  - Python 3.15 Support
 - Changed
 - Removed
   - Python 3.10 Support
@@ -1755,6 +1760,7 @@
 
 #### [nirfsa] Unreleased
 - Added
+  - Python 3.15 Support
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
 - Changed
 - Removed
@@ -1775,6 +1781,7 @@
 
 #### [nirfsg] Unreleased
 - Added
+  - Python 3.15 Support
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
 - Changed
 - Removed
@@ -1915,6 +1922,7 @@
 
 #### [niscope] Unreleased
 - Added
+  - Python 3.15 Support
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
   - Added the `niscope_digital_filtering.py` example.
   - Added the `niscope_external_clocking.py` example.
@@ -2368,6 +2376,7 @@
 
 #### [nise] Unreleased
 - Added
+  - Python 3.15 Support
 - Changed
 - Removed
   - Python 3.10 Support
@@ -2533,6 +2542,7 @@
 
 #### [niswitch] Unreleased
 - Added
+  - Python 3.15 Support
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
 - Changed
 - Removed
@@ -2794,6 +2804,7 @@
 
 #### [nitclk] Unreleased
 - Added
+  - Python 3.15 Support
 - Changed
 - Removed
   - Python 3.10 Support
