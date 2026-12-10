@@ -31,7 +31,7 @@ jobs:
       - name: Run build and package checks
         run: tox -c tox.ini -e py312-build_test,py312-flake8,py312-docs,py312-pkg
       - name: Upload codegen unit-test coverage
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@ab904c41d6ece82784817410c45d8b8c02684457 # v3.1.6
         with:
           # See ../PUBLIC_CODECOV_TOKEN_README.md
           token: 4c58f03d-b74c-489a-889a-ab0a77b7809f

@@ -1135,7 +1135,9 @@
 
 #### [nifgen] Unreleased
 - Added
+  - Added the `nifgen_basic_arb_sequence.py` example.
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
+  - Added the `nifgen_sweep_generator.py` example.
 - Changed
 - Removed
 
@@ -1910,6 +1912,7 @@
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
   - Added the `niscope_digital_filtering.py` example.
   - Added the `niscope_external_clocking.py` example.
+  - Added the `niscope_measurement_library.py` example.
   - Added the `niscope_multi_record.py` example.
 - Changed
 - Removed
