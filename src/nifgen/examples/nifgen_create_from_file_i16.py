@@ -41,11 +41,11 @@ def main():
 
 def test_example():
     options = {'simulate': True, 'driver_setup': {'Model': '5433 (2CH)', 'BoardType': 'PXIe'}}
-    example('PXI1Slot2', options, 40e6, 'data/SineI16BigEndian_1000.bin', 'BIG', 5.0)
+    example('PXI1Slot2', options, 40e6, 'data/SineI16BigEndian_1000.bin', 'BIG', 1)
 
 
 def test_main():
-    cmd_line = ['--option-string', 'Simulate=1, DriverSetup=Model:5433 (2CH);BoardType:PXIe']
+    cmd_line = ['--option-string', 'Simulate=1, DriverSetup=Model:5433 (2CH);BoardType:PXIe', '--time', '1']
     _main(cmd_line)
 
 
