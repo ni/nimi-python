@@ -2527,6 +2527,7 @@
 - Added
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
 - Changed
+  - Clarified that `settling_time` applies to all channels on the switch device and cannot be configured independently per channel.
 - Removed
 
 #### [niswitch] 1.5.0 - 2026-07-30
