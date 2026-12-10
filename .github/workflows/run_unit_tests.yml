@@ -52,43 +52,43 @@ jobs:
           mkdir -p test_results && tox -c tox.ini -e py${{ matrix.tox-version }}-test --
           --junitxml=test_results/unit-tests-${{ runner.os }}-py${{ matrix.python-version }}.xml
       - name: Upload nifake unit-test coverage
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@ab904c41d6ece82784817410c45d8b8c02684457 # v3.1.6
         with:
           token: 4c58f03d-b74c-489a-889a-ab0a77b7809f
           flags: nifakeunittests
           files: ./nifakeunittest.xml
       - name: Upload nidcpower unit-test coverage
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@ab904c41d6ece82784817410c45d8b8c02684457 # v3.1.6
         with:
           token: 4c58f03d-b74c-489a-889a-ab0a77b7809f
           flags: nidcpowerunittests
           files: ./nidcpowerunittest.xml
       - name: Upload nidigital unit-test coverage
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@ab904c41d6ece82784817410c45d8b8c02684457 # v3.1.6
         with:
           token: 4c58f03d-b74c-489a-889a-ab0a77b7809f
           flags: nidigitalunittests
           files: ./nidigitalunittest.xml
       - name: Upload nimodinst unit-test coverage
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@ab904c41d6ece82784817410c45d8b8c02684457 # v3.1.6
         with:
           token: 4c58f03d-b74c-489a-889a-ab0a77b7809f
           flags: nimodinstunittests
           files: ./nimodinstunittest.xml
       - name: Upload nirfsa unit-test coverage
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@ab904c41d6ece82784817410c45d8b8c02684457 # v3.1.6
         with:
           token: 4c58f03d-b74c-489a-889a-ab0a77b7809f
           flags: nirfsaunittests
           files: ./nirfsaunittest.xml
       - name: Upload niscope unit-test coverage
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@ab904c41d6ece82784817410c45d8b8c02684457 # v3.1.6
         with:
           token: 4c58f03d-b74c-489a-889a-ab0a77b7809f
           flags: niscopeunittests
           files: ./niscopeunittest.xml
       - name: Upload nitclk unit-test coverage
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@ab904c41d6ece82784817410c45d8b8c02684457 # v3.1.6
         with:
           token: 4c58f03d-b74c-489a-889a-ab0a77b7809f
           flags: nitclkunittests

@@ -54,6 +54,7 @@
 #### [nidcpower] Unreleased
 - Added
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
+  - `nidcpower_sink_dc_voltage_with_output_resistance.py` example
 - Changed
 - Removed
 
@@ -557,6 +558,7 @@
 #### [nidigital] Unreleased
 - Added
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
+  - Added the `nidigital_load_sheets_and_burst.py` example.
 - Changed
 - Removed
 
@@ -799,10 +801,16 @@
 #### [nidmm] Unreleased
 - Added
   - Added the `nidmm_measure_ac_volts.py` example.
+  - Added the `nidmm_max_dc_reading_rate_at_7_5_digits.py` example.
+  - Added the `nidmm_cont_acq_chart_multiple_samples.py` example.
+  - Added the `nidmm_cont_acq_multiple_samples_ext_trig.py` example.
   - Added the `nidmm_diode_test.py` example.
   - Added the `nidmm_measure_capacitance.py` example.
+  - Added the `nidmm_measure_frequency.py` example.
   - Added the `nidmm_measure_temperature_rtd.py` example.
+  - Added the `nidmm_measure_temperature_thermistor.py` example.
   - Added the `nidmm_measure_temperature_thermocouple.py` example.
+  - Added the `nidmm_improve_dc_noise_rejection.py` example.
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
 - Changed
 - Removed
@@ -1127,8 +1135,10 @@
 
 #### [nifgen] Unreleased
 - Added
+  - Added the `nifgen_basic_arb_sequence.py` example.
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
   - Added the `nifgen_create_from_file_i16.py` example.
+  - Added the `nifgen_sweep_generator.py` example.
 - Changed
 - Removed
 
@@ -1805,7 +1815,7 @@
     - `arb_sample_clock_source`
     - `ref_clock_source`
     - `trigger_identifier` parameter in `send_software_edge_trigger` method
-  - Updated below properties to be list of str instead of them returning a comma separated list of string values 
+  - Updated below properties to be list of str instead of them returning a comma separated list of string values
     - `available_paths`
     - `available_ports`
     - `fixed_group_delay_across_ports`
@@ -1901,6 +1911,10 @@
 #### [niscope] Unreleased
 - Added
   - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
+  - Added the `niscope_digital_filtering.py` example.
+  - Added the `niscope_external_clocking.py` example.
+  - Added the `niscope_measurement_library.py` example.
+  - Added the `niscope_multi_record.py` example.
 - Changed
 - Removed
 
