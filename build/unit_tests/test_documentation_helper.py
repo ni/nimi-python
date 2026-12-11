@@ -416,6 +416,33 @@ def test_get_function_rst_numpy():
     assert_rst_strings_are_equal(expected_fuction_rst, actual_function_rst)
 
 
+def test_add_attribute_rep_cap_tip_preserves_custom_tip():
+    tip = 'Setting this property affects all channels, regardless of the selected channels.'
+    attr = {
+        'python_name': 'settling_time',
+        'supported_rep_caps': ['channels'],
+        'documentation': {'tip': tip},
+    }
+    config = {'module_name': 'nifake', 'c_function_prefix': 'niFake_'}
+
+    add_attribute_rep_cap_tip(attr, config)
+
+    assert attr['documentation']['tip'] == tip
+    assert tip in get_documentation_for_node_rst(attr, config)
+    assert tip in get_documentation_for_node_docstring(attr, config)
+    assert 'on specific channels' not in attr['documentation']['tip']
+
+
+def test_add_attribute_rep_cap_tip_generates_default_tip():
+    attr = {'python_name': 'channel_enabled', 'supported_rep_caps': ['channels']}
+
+    add_attribute_rep_cap_tip(attr, {'module_name': 'nifake'})
+
+    tip = attr['documentation']['tip']
+    assert 'on specific channels' in tip
+    assert 'my_session.channels[ ... ].channel_enabled' in tip
+
+
 def test_get_attribute_repeated_caps():
     attr = {'supported_rep_caps': ['channels', 'instruments', 'pins']}
     expected_caps = 'channels, instruments, pins'

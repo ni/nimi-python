@@ -109,14 +109,16 @@ def get_rst_admonition_snippet(node, admonition, d, config, indent=0):
 
 
 def add_attribute_rep_cap_tip(attr, config):
-    '''Add the appropriate docstring formatted repeated capability tip for an attribute'''
+    '''Add a default repeated capability tip unless the attribute supplies its own'''
     if 'supported_rep_caps' in attr:
         if 'documentation' not in attr:
             attr['documentation'] = {}
 
         multi_capability = get_attribute_repeated_caps_with_conjunction(attr)
         single_capability = attr['supported_rep_caps'][0]
-        attr['documentation']['tip'] = rep_cap_attr_desc.format(config['module_name'], multi_capability, single_capability, attr['python_name'])
+        attr['documentation'].setdefault(
+            'tip',
+            rep_cap_attr_desc.format(config['module_name'], multi_capability, single_capability, attr['python_name']))
 
 
 def get_documentation_for_node_rst(node, config, indent=0):
