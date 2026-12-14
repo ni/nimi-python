@@ -53,7 +53,7 @@
 
 #### [nidcpower] Unreleased
 - Added
-  - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
+  - (Common) Added `nitlsconfig[grpc]>=1.0.0` to the optional gRPC dependencies.
   - `nidcpower_sink_dc_voltage_with_output_resistance.py` example
 - Changed
 - Removed
@@ -557,7 +557,7 @@
 
 #### [nidigital] Unreleased
 - Added
-  - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
+  - (Common) Added `nitlsconfig[grpc]>=1.0.0` to the optional gRPC dependencies.
   - Added the `nidigital_load_sheets_and_burst.py` example.
 - Changed
 - Removed
@@ -811,7 +811,7 @@
   - Added the `nidmm_measure_temperature_thermistor.py` example.
   - Added the `nidmm_measure_temperature_thermocouple.py` example.
   - Added the `nidmm_improve_dc_noise_rejection.py` example.
-  - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
+  - (Common) Added `nitlsconfig[grpc]>=1.0.0` to the optional gRPC dependencies.
 - Changed
 - Removed
 
@@ -1136,7 +1136,7 @@
 #### [nifgen] Unreleased
 - Added
   - Added the `nifgen_basic_arb_sequence.py` example.
-  - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
+  - (Common) Added `nitlsconfig[grpc]>=1.0.0` to the optional gRPC dependencies.
 - Changed
 - Removed
 
@@ -1750,7 +1750,7 @@
 
 #### [nirfsa] Unreleased
 - Added
-  - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
+  - (Common) Added `nitlsconfig[grpc]>=1.0.0` to the optional gRPC dependencies.
 - Changed
 - Removed
   - Removed invalid enum value `None` from enum `LoSource`
@@ -1769,7 +1769,7 @@
 
 #### [nirfsg] Unreleased
 - Added
-  - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
+  - (Common) Added `nitlsconfig[grpc]>=1.0.0` to the optional gRPC dependencies.
 - Changed
 - Removed
 
@@ -1908,7 +1908,7 @@
 
 #### [niscope] Unreleased
 - Added
-  - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
+  - (Common) Added `nitlsconfig[grpc]>=1.0.0` to the optional gRPC dependencies.
   - Added the `niscope_digital_filtering.py` example.
   - Added the `niscope_external_clocking.py` example.
   - Added the `niscope_measurement_library.py` example.
@@ -2524,7 +2524,7 @@
 
 #### [niswitch] Unreleased
 - Added
-  - (Common) Added `nitlsconfig[grpc]>=1.0.0a2` to the optional gRPC dependencies.
+  - (Common) Added `nitlsconfig[grpc]>=1.0.0` to the optional gRPC dependencies.
 - Changed
 - Removed
 
