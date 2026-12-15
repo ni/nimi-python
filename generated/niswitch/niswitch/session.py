@@ -478,19 +478,26 @@ class _SessionBase(object):
     settling_time = _attributes.AttributeViReal64TimeDeltaSeconds(1250004)
     '''Type: hightime.timedelta, datetime.timedelta, or float in seconds
 
-    Specifies the settling time for the switch device associated with this session.
+    This property returns the maximum length of time after you make a connection
+    until the signal flowing through the channel settles. The units are seconds.
+
     This setting applies to all channels on the device; settling times cannot be
     configured independently for individual channels.
 
-    When setting this property, specify a duration or a floating-point value in
-    seconds. The driver may coerce the requested value to a supported settling time.
+    Note: NI PXI-2501/2503/2565/2590/2591 Users--the actual delay will always be
+    the greater value of the settling time and the value you specify as the scan delay.
 
-    Note: NI PXI-2501/2503/2565/2590/2591 Users--the actual delay during scanning is
-    the greater of the settling time and :py:attr:`niswitch.Session.scan_delay`.
+    Tip: This property can be set or get through specific channels within your :py:class:`niswitch.Session` instance.
+    Use Python index notation on the repeated-capabilities container ``channels`` to specify a subset.
 
-    Tip: Use :py:attr:`niswitch.Session.settling_time` to read or configure this
-    setting. Setting this property through ``session.channels[...]`` applies the
+    Example: :py:attr:`my_session.channels[ ... ].settling_time`
+
+    Setting this property through ``session.channels[...]`` applies the
     value to all channels on the switch device associated with this session.
+
+    To set/get on all channels, you can call the property directly on the :py:class:`niswitch.Session`.
+
+    Example: :py:attr:`my_session.settling_time`
     '''
     simulate = _attributes.AttributeViBoolean(1050005)
     '''Type: bool
