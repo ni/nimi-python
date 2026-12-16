@@ -2346,7 +2346,6 @@
 #### [nise] 1.5.0 - 2026-07-30
 - Added
   - Python 3.14 Support
-- Changed
 - Removed
   - Python 3.9 Support
 
