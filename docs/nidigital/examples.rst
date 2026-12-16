@@ -39,3 +39,12 @@ nidigital_ppmu_source_and_measure.py
    :encoding: utf8
    :caption: `(nidigital_ppmu_source_and_measure.py) <https://github.com/ni/nimi-python/blob/master/src/nidigital/examples/nidigital_ppmu_source_and_measure/nidigital_ppmu_source_and_measure.py>`_
 
+nidigital_sequence_registers_and_flags.py
+-----------------------------------------
+
+.. literalinclude:: ../../src/nidigital/examples/nidigital_sequence_registers_and_flags/nidigital_sequence_registers_and_flags.py
+   :language: python
+   :linenos:
+   :encoding: utf8
+   :caption: `(nidigital_sequence_registers_and_flags.py) <https://github.com/ni/nimi-python/blob/master/src/nidigital/examples/nidigital_sequence_registers_and_flags/nidigital_sequence_registers_and_flags.py>`_
+
