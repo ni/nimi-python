@@ -48,20 +48,20 @@ class WaveformInfo:
                  x_increment=0.0, offset=0.0, gain=0.0,
                  reserved1=0.0, reserved2=0.0):
         if data is not None:
-            self.absolute_initial_x = data.absolute_initial_x
-            self.relative_initial_x = data.relative_initial_x
-            self.x_increment = data.x_increment
-            self.offset = data.offset
-            self.gain = data.gain
+            self._absolute_initial_x = data.absolute_initial_x
+            self._relative_initial_x = data.relative_initial_x
+            self._x_increment = data.x_increment
+            self._offset = data.offset
+            self._gain = data.gain
             self.reserved1 = data.reserved1
             self.reserved2 = data.reserved2
             self._actual_samples = data.actual_samples
         else:
-            self.absolute_initial_x = absolute_initial_x
-            self.relative_initial_x = relative_initial_x
-            self.x_increment = x_increment
-            self.offset = offset
-            self.gain = gain
+            self._absolute_initial_x = absolute_initial_x
+            self._relative_initial_x = relative_initial_x
+            self._x_increment = x_increment
+            self._offset = offset
+            self._gain = gain
             self.reserved1 = reserved1
             self.reserved2 = reserved2
             # _actual_samples is only used to calculate the end of the waveform we extract from the
@@ -69,9 +69,53 @@ class WaveformInfo:
             self._actual_samples = None
 
         # Additional fields filled in during fetch or fetch_into
-        self.channel = None
-        self.record = None
-        self.samples = None
+        self._channel = None
+        self._record = None
+        self._samples = None
+
+    @property
+    def absolute_initial_x(self):
+        """Timestamp in seconds of the first sample, comparable between records and acquisitions."""
+        return self._absolute_initial_x
+
+    @property
+    def relative_initial_x(self):
+        """Time in seconds from the trigger to the first sample."""
+        return self._relative_initial_x
+
+    @property
+    def x_increment(self):
+        """Time in seconds between samples."""
+        return self._x_increment
+
+    @property
+    def offset(self):
+        """Offset used to scale binary data."""
+        return self._offset
+
+    @property
+    def gain(self):
+        """Gain used to scale binary data."""
+        return self._gain
+
+    @property
+    def channel(self):
+        """Channel from which the waveform was acquired."""
+        return self._channel
+
+    @property
+    def record(self):
+        """Record number of the waveform."""
+        return self._record
+
+    @property
+    def samples(self):
+        """Floating point array of samples."""
+        return self._samples
+
+    def _set_channel_and_record(self, channel, record):
+        self._channel = channel
+        self._record = record
 
     def __repr__(self):
         parameter_list = [
@@ -127,7 +171,7 @@ def _populate_samples_info(waveform_infos, sample_data, num_samples_per_waveform
         # We use the actual number of samples returned from the device to determine the end of the waveform.
         # We then remove it from waveform_info since the length of the waveform will tell us that information.
         waveform_infos[i]._actual_samples = None
-        waveform_infos[i].samples = sample_data[start:end]
+        waveform_infos[i]._samples = sample_data[start:end]
 
 
 def _populate_channel_and_record_info(waveform_infos, channels, records):
@@ -143,6 +187,5 @@ def _populate_channel_and_record_info(waveform_infos, channels, records):
     i = 0
     for record in records:
         for channel in channels:
-            waveform_infos[i].channel = channel
-            waveform_infos[i].record = record
+            waveform_infos[i]._set_channel_and_record(channel, record)
             i += 1

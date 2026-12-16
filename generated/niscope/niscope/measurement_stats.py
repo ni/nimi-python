@@ -1,14 +1,58 @@
 class MeasurementStats:
     def __init__(self, result=0.0, mean=0.0, stdev=0.0, min_val=0.0, max_val=0.0, num_in_stats=0):
-        self.result = result
-        self.mean = mean
-        self.stdev = stdev
-        self.min_val = min_val
-        self.max_val = max_val
-        self.num_in_stats = num_in_stats
+        self._result = result
+        self._mean = mean
+        self._stdev = stdev
+        self._min_val = min_val
+        self._max_val = max_val
+        self._num_in_stats = num_in_stats
 
-        self.channel = None
-        self.record = None
+        self._channel = None
+        self._record = None
+
+    @property
+    def result(self):
+        """The resulting measurement."""
+        return self._result
+
+    @property
+    def mean(self):
+        """The mean scalar value of all of the measurements in the statistics."""
+        return self._mean
+
+    @property
+    def stdev(self):
+        """The standard deviation of the measurements in the statistics."""
+        return self._stdev
+
+    @property
+    def min_val(self):
+        """The smallest measurement in the statistics."""
+        return self._min_val
+
+    @property
+    def max_val(self):
+        """The largest measurement in the statistics."""
+        return self._max_val
+
+    @property
+    def num_in_stats(self):
+        """The number of measurements in the statistics."""
+        return self._num_in_stats
+
+    @property
+    def channel(self):
+        """The channel from which the result was acquired."""
+        return self._channel
+
+    @property
+    def record(self):
+        """The record number of the result."""
+        return self._record
+
+    def _set_channel_and_record(self, channel, record):
+        self._channel = channel
+        self._record = record
 
     def __repr__(self):
         parameter_list = [
