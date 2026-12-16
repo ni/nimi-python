@@ -17,7 +17,7 @@
 
 ### nidcpower (NI-DCPower)
 
-  [Unreleased](#nidcpower-unreleased)
+- [1.7.0](#nidcpower-170---2026-12-16)
 - [1.6.0](#nidcpower-160---2026-07-30)
 - [1.5.0](#nidcpower-150---2025-07-01)
 - [1.4.9](#nidcpower-149---2025-02-26)
@@ -51,17 +51,14 @@
 - [0.4.0](#nidcpower-040---2017-11-07)
 - [0.3.0](#nidcpower-030---2017-10-13)
 
-#### [nidcpower] Unreleased
+#### [nidcpower] 1.7.0 - 2026-12-16
 - Added
   - (Common) Added `nitlsconfig[grpc]>=1.0.0` to the optional gRPC dependencies.
   - `nidcpower_sink_dc_voltage_with_output_resistance.py` example
-- Changed
-- Removed
 
 #### [nidcpower] 1.6.0 - 2026-07-30
 - Added
   - Python 3.14 Support
-- Changed
 - Removed
   - Python 3.9 Support
 
@@ -536,7 +533,7 @@
 
 ### nidigital (NI-Digital Pattern Driver)
 
-  [Unreleased](#nidigital-unreleased)
+- [1.6.0](#nidigital-160---2026-12-16)
 - [1.5.0](#nidigital-150---2026-07-30)
 - [1.4.9](#nidigital-149---2025-02-26)
 - [1.4.8](#nidigital-148---2024-04-26)
@@ -555,17 +552,14 @@
 - [0.2.0](#nidigital-020---2019-11-19)
 - [0.1.1](#nidigital-011---2019-10-21)
 
-#### [nidigital] Unreleased
+#### [nidigital] 1.6.0 - 2026-12-16
 - Added
   - (Common) Added `nitlsconfig[grpc]>=1.0.0` to the optional gRPC dependencies.
   - Added the `nidigital_load_sheets_and_burst.py` example.
-- Changed
-- Removed
 
 #### [nidigital] 1.5.0 - 2026-07-30
 - Added
   - Python 3.14 Support
-- Changed
 - Removed
   - Python 3.9 Support
 
@@ -767,7 +761,7 @@
 
 ### nidmm (NI-DMM)
 
-  [Unreleased](#nidmm-unreleased)
+- [1.6.0](#nidmm-160---2026-12-16)
 - [1.5.0](#nidmm-150---2026-07-30)
 - [1.4.9](#nidmm-149---2025-02-26)
 - [1.4.8](#nidmm-148---2024-04-26)
@@ -798,7 +792,7 @@
 - [0.2.0](#nidmm-020---2017-09-20)
 - [0.1.0](#nidmm-010---2017-09-01)
 
-#### [nidmm] Unreleased
+#### [nidmm] 1.6.0 - 2026-12-16
 - Added
   - Added the `nidmm_measure_ac_volts.py` example.
   - Added the `nidmm_max_dc_reading_rate_at_7_5_digits.py` example.
@@ -812,13 +806,10 @@
   - Added the `nidmm_measure_temperature_thermocouple.py` example.
   - Added the `nidmm_improve_dc_noise_rejection.py` example.
   - (Common) Added `nitlsconfig[grpc]>=1.0.0` to the optional gRPC dependencies.
-- Changed
-- Removed
 
 #### [nidmm] 1.5.0 - 2026-07-30
 - Added
   - Python 3.14 Support
-- Changed
 - Removed
   - Python 3.9 Support
 
@@ -1103,7 +1094,7 @@
 
 ### nifgen (NI-FGEN)
 
-  [Unreleased](#nifgen-unreleased)
+- [1.6.0](#nifgen-160---2026-12-16)
 - [1.5.0](#nifgen-150---2026-07-30)
 - [1.4.9](#nifgen-149---2025-02-26)
 - [1.4.8](#nifgen-148---2024-04-26)
@@ -1133,19 +1124,16 @@
 - [0.5.0](#nifgen-050---2017-11-27)
 - [0.4.0](#nifgen-040---2017-11-07)
 
-#### [nifgen] Unreleased
+#### [nifgen] 1.6.0 - 2026-12-16
 - Added
   - (Common) Added `nitlsconfig[grpc]>=1.0.0` to the optional gRPC dependencies.
   - Added the `nifgen_basic_arb_sequence.py` example.
   - Added the `nifgen_create_from_file_i16.py` example.
   - Added the `nifgen_sweep_generator.py` example.
-- Changed
-- Removed
 
 #### [nifgen] 1.5.0 - 2026-07-30
 - Added
   - Python 3.14 Support
-- Changed
 - Removed
   - Python 3.9 Support
 
@@ -1529,7 +1517,6 @@
 #### [nimodinst] 1.5.0 - 2026-07-30
 - Added
   - Python 3.14 Support
-- Changed
 - Removed
   - Python 3.9 Support
 
@@ -1747,13 +1734,12 @@
 
 ### nirfsa (NI-RFSA)
 
-- [Unreleased](#nirfsa-unreleased)
+- [1.1.0](#nirfsa-110---2026-12-16)
 - [1.0.0](#nirfsa-100---2026-08-20)
 
-#### [nirfsa] Unreleased
+#### [nirfsa] 1.1.0 - 2026-12-16
 - Added
   - (Common) Added `nitlsconfig[grpc]>=1.0.0` to the optional gRPC dependencies.
-- Changed
 - Removed
   - Removed invalid enum value `None` from enum `LoSource`
 
@@ -1763,23 +1749,19 @@
 
 ### nirfsg (NI-RFSG)
 
-- [Unreleased](#nirfsg-unreleased)
+- [1.3.0](#nirfsg-130---2026-12-16)
 - [1.2.0](#nirfsg-120---2026-07-29)
 - [1.1.0](#nirfsg-110---2026-04-17)
 - [1.0.1](#nirfsg-101---2026-01-09)
 - [1.0.0](#nirfsg-100---2025-08-05)
 
-#### [nirfsg] Unreleased
+#### [nirfsg] 1.3.0 - 2026-12-16
 - Added
   - (Common) Added `nitlsconfig[grpc]>=1.0.0` to the optional gRPC dependencies.
-- Changed
-- Removed
 
 #### [nirfsg] 1.2.0 - 2026-07-29
 - Added
   - `AMPLITUDE_FLATNESS` and `AMPLITUDE_AND_PHASE_FLATNESS` added to enum `DeembeddingType`
-- Changed
-- Removed
 
 #### [nirfsg] 1.1.0 - 2026-04-17
 - Added
@@ -1791,7 +1773,6 @@
   - gRPC support, enabling remote session management via NI gRPC Device Server
 - Changed
   - Fixed `error_message` method to return the error string as output
-- Removed
 
 #### [nirfsg] 1.0.1 - 2026-01-09
 - Changed
@@ -1881,7 +1862,7 @@
 
 ### niscope (NI-SCOPE)
 
-  [Unreleased](#niscope-unreleased)
+- [1.6.0](#niscope-160---2026-12-16)
 - [1.5.0](#niscope-150---2026-07-30)
 - [1.4.9](#niscope-149---2025-02-26)
 - [1.4.8](#niscope-148---2024-04-26)
@@ -1908,20 +1889,17 @@
 - [0.6.0](#niscope-060---2017-12-20)
 - [0.5.0](#niscope-050---2017-11-27)
 
-#### [niscope] Unreleased
+#### [niscope] 1.6.0 - 2026-12-16
 - Added
   - (Common) Added `nitlsconfig[grpc]>=1.0.0` to the optional gRPC dependencies.
   - Added the `niscope_digital_filtering.py` example.
   - Added the `niscope_external_clocking.py` example.
   - Added the `niscope_measurement_library.py` example.
   - Added the `niscope_multi_record.py` example.
-- Changed
-- Removed
 
 #### [niscope] 1.5.0 - 2026-07-30
 - Added
   - Python 3.14 Support
-- Changed
 - Removed
   - Python 3.9 Support
 
@@ -2368,7 +2346,6 @@
 #### [nise] 1.5.0 - 2026-07-30
 - Added
   - Python 3.14 Support
-- Changed
 - Removed
   - Python 3.9 Support
 
@@ -2493,7 +2470,7 @@
 
 ### niswitch (NI-SWITCH)
 
-  [Unreleased](#niswitch-unreleased)
+- [1.6.0](#niswitch-160---2026-12-16)
 - [1.5.0](#niswitch-150---2026-07-30)
 - [1.4.9](#niswitch-149---2025-02-26)
 - [1.4.8](#niswitch-148---2024-04-26)
@@ -2524,16 +2501,13 @@
 - [0.3.0](#niswitch-030---2017-10-13)
 - [0.2.0](#niswitch-020---2017-09-20)
 
-#### [niswitch] Unreleased
+#### [niswitch] 1.6.0 - 2026-12-16
 - Added
   - (Common) Added `nitlsconfig[grpc]>=1.0.0` to the optional gRPC dependencies.
-- Changed
-- Removed
 
 #### [niswitch] 1.5.0 - 2026-07-30
 - Added
   - Python 3.14 Support
-- Changed
 - Removed
   - Python 3.9 Support
 
@@ -2792,7 +2766,6 @@
 #### [nitclk] 1.5.0 - 2026-07-30
 - Added
   - Python 3.14 Support
-- Changed
 - Removed
   - Python 3.9 Support
 
