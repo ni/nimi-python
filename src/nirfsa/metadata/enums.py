@@ -1209,6 +1209,13 @@ enums = {
         'values': [
             {
                 'documentation': {
+                    'description': 'Specifies that no LO source is required to downconvert the RF input signal.'
+                },
+                'name': 'NIRFSA_VAL_NONE',
+                'value': 'None'
+            },
+            {
+                'documentation': {
                     'description': 'Specifies that the onboard synthesizer is used to generate the LO signal that downconverts the RF input signal.**PXIe-5831/5832** This configuration uses the onboard LO of the PXIe-3622, using the LO2 stage.**PXIe-5831/5832 with PXIe-5653** This configuration uses the onboard LO of the PXIe-5653 when associated with the PXIe-3622.**PXIe-5841 with PXIe-5655** This configuration uses the onboard LO of the PXIe-5655.'
                 },
                 'name': 'NIRFSA_VAL_ONBOARD_STR',

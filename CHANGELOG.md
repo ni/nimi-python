@@ -1740,9 +1740,6 @@
 #### [nirfsa] 1.1.0 - 2026-12-16
 - Added
   - (Common) Added `nitlsconfig[grpc]>=1.0.0` to the optional gRPC dependencies.
-- Removed
-  - Removed invalid enum value `None` from enum `LoSource`
-
 #### [nirfsa] 1.0.0 - 2026-08-20
 - Added
   - All methods and attributes which are part of first release

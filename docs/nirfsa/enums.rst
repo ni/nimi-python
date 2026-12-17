@@ -1576,6 +1576,16 @@ LoSource
 
 .. py:class:: LoSource
 
+    .. py:attribute:: LoSource.NONE
+
+
+
+        Specifies that no LO source is required to downconvert the RF input signal.
+
+        
+
+
+
     .. py:attribute:: LoSource.ONBOARD
 
 
