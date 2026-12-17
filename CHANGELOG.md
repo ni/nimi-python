@@ -17,6 +17,7 @@
 
 ### nidcpower (NI-DCPower)
 
+- [Unreleased](#nidcpower-unreleased)
 - [1.7.0](#nidcpower-170---2026-12-16)
 - [1.6.0](#nidcpower-160---2026-07-30)
 - [1.5.0](#nidcpower-150---2025-07-01)
@@ -50,6 +51,11 @@
 - [0.5.0](#nidcpower-050---2017-11-27)
 - [0.4.0](#nidcpower-040---2017-11-07)
 - [0.3.0](#nidcpower-030---2017-10-13)
+
+#### [nidcpower] Unreleased
+- Added
+- Changed
+- Removed
 
 #### [nidcpower] 1.7.0 - 2026-12-16
 - Added
@@ -533,6 +539,7 @@
 
 ### nidigital (NI-Digital Pattern Driver)
 
+- [Unreleased](#nidigital-unreleased)
 - [1.6.0](#nidigital-160---2026-12-16)
 - [1.5.0](#nidigital-150---2026-07-30)
 - [1.4.9](#nidigital-149---2025-02-26)
@@ -551,6 +558,11 @@
 - [0.2.1](#nidigital-021---2019-11-22)
 - [0.2.0](#nidigital-020---2019-11-19)
 - [0.1.1](#nidigital-011---2019-10-21)
+
+#### [nidigital] Unreleased
+- Added
+- Changed
+- Removed
 
 #### [nidigital] 1.6.0 - 2026-12-16
 - Added
@@ -761,6 +773,7 @@
 
 ### nidmm (NI-DMM)
 
+- [Unreleased](#nidmm-unreleased)
 - [1.6.0](#nidmm-160---2026-12-16)
 - [1.5.0](#nidmm-150---2026-07-30)
 - [1.4.9](#nidmm-149---2025-02-26)
@@ -791,6 +804,11 @@
 - [0.3.0](#nidmm-030---2017-10-13)
 - [0.2.0](#nidmm-020---2017-09-20)
 - [0.1.0](#nidmm-010---2017-09-01)
+
+#### [nidmm] Unreleased
+- Added
+- Changed
+- Removed
 
 #### [nidmm] 1.6.0 - 2026-12-16
 - Added
@@ -1094,6 +1112,7 @@
 
 ### nifgen (NI-FGEN)
 
+- [Unreleased](#nifgen-unreleased)
 - [1.6.0](#nifgen-160---2026-12-16)
 - [1.5.0](#nifgen-150---2026-07-30)
 - [1.4.9](#nifgen-149---2025-02-26)
@@ -1123,6 +1142,11 @@
 - [0.6.0](#nifgen-060---2017-12-20)
 - [0.5.0](#nifgen-050---2017-11-27)
 - [0.4.0](#nifgen-040---2017-11-07)
+
+#### [nifgen] Unreleased
+- Added
+- Changed
+- Removed
 
 #### [nifgen] 1.6.0 - 2026-12-16
 - Added
@@ -1734,8 +1758,14 @@
 
 ### nirfsa (NI-RFSA)
 
+- [Unreleased](#nirfsa-unreleased)
 - [1.1.0](#nirfsa-110---2026-12-16)
 - [1.0.0](#nirfsa-100---2026-08-20)
+
+#### [nirfsa] Unreleased
+- Added
+- Changed
+- Removed
 
 #### [nirfsa] 1.1.0 - 2026-12-16
 - Added
@@ -1746,11 +1776,17 @@
 
 ### nirfsg (NI-RFSG)
 
+- [Unreleased](#nirfsg-unreleased)
 - [1.3.0](#nirfsg-130---2026-12-16)
 - [1.2.0](#nirfsg-120---2026-07-29)
 - [1.1.0](#nirfsg-110---2026-04-17)
 - [1.0.1](#nirfsg-101---2026-01-09)
 - [1.0.0](#nirfsg-100---2025-08-05)
+
+#### [nirfsg] Unreleased
+- Added
+- Changed
+- Removed
 
 #### [nirfsg] 1.3.0 - 2026-12-16
 - Added
@@ -1859,6 +1895,7 @@
 
 ### niscope (NI-SCOPE)
 
+- [Unreleased](#niscope-unreleased)
 - [1.6.0](#niscope-160---2026-12-16)
 - [1.5.0](#niscope-150---2026-07-30)
 - [1.4.9](#niscope-149---2025-02-26)
@@ -1885,6 +1922,11 @@
 - [0.7.0](#niscope-070---2018-02-20)
 - [0.6.0](#niscope-060---2017-12-20)
 - [0.5.0](#niscope-050---2017-11-27)
+
+#### [niscope] Unreleased
+- Added
+- Changed
+- Removed
 
 #### [niscope] 1.6.0 - 2026-12-16
 - Added
@@ -2467,6 +2509,7 @@
 
 ### niswitch (NI-SWITCH)
 
+- [Unreleased](#niswitch-unreleased)
 - [1.6.0](#niswitch-160---2026-12-16)
 - [1.5.0](#niswitch-150---2026-07-30)
 - [1.4.9](#niswitch-149---2025-02-26)
@@ -2497,6 +2540,11 @@
 - [0.4.0](#niswitch-040---2017-11-07)
 - [0.3.0](#niswitch-030---2017-10-13)
 - [0.2.0](#niswitch-020---2017-09-20)
+
+#### [niswitch] Unreleased
+- Added
+- Changed
+- Removed
 
 #### [niswitch] 1.6.0 - 2026-12-16
 - Added
