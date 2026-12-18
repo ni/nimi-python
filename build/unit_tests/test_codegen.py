@@ -1,0 +1,197 @@
+from build import codegen
+
+
+def test_bindings_match_source_folders():
+    src_bindings = {d.name for d in codegen.SRC_DIR.iterdir() if (d / 'metadata').is_dir()}
+
+    assert set(codegen.BINDING_CONFIGS) == src_bindings
+
+
+def test_nifake_is_first():
+    names = list(codegen.BINDING_CONFIGS)
+
+    assert names[0] == 'nifake'
+
+
+def test_grpc_supported_follows_proto_file():
+    assert codegen.BINDING_CONFIGS['nidmm'].grpc_supported
+    assert codegen.BINDING_CONFIGS['nidigital'].proto_file.name == 'nidigitalpattern.proto'
+    assert not codegen.BINDING_CONFIGS['nitclk'].grpc_supported
+
+
+def test_py_files_to_generate_default_binding_with_grpc():
+    files = codegen.BINDING_CONFIGS['nidmm'].py_files_to_generate()
+
+    assert 'session.py' in files
+    assert 'unit_tests/_mock_helper.py' in files
+    assert 'nidmm_pb2.py' in files
+    assert 'nidevice_pb2_grpc.py' in files
+    assert '_grpc_stub_interpreter.py' in files
+    assert '_complextype.py' not in files
+
+
+def test_py_files_to_generate_uses_proto_file_name():
+    files = codegen.BINDING_CONFIGS['nidigital'].py_files_to_generate()
+
+    assert 'nidigitalpattern_pb2.py' in files
+    assert 'nidigitalpattern_pb2_grpc.py' in files
+    assert 'nidigital_pb2.py' not in files
+
+
+def test_py_files_to_generate_extra_and_omitted_files():
+    assert '_complextype.py' in codegen.BINDING_CONFIGS['nifake'].py_files_to_generate()
+    assert '_complextype.py' in codegen.BINDING_CONFIGS['nirfsa'].py_files_to_generate()
+    assert '_attributes.py' not in codegen.BINDING_CONFIGS['nise'].py_files_to_generate()
+    assert 'enums.py' in codegen.BINDING_CONFIGS['nise'].py_files_to_generate()
+    assert 'enums.py' not in codegen.BINDING_CONFIGS['nitclk'].py_files_to_generate()
+    assert '_attributes.py' in codegen.BINDING_CONFIGS['nitclk'].py_files_to_generate()
+    nimodinst_files = codegen.BINDING_CONFIGS['nimodinst'].py_files_to_generate()
+    assert 'enums.py' not in nimodinst_files
+    assert '_attributes.py' not in nimodinst_files
+
+
+def test_py_files_to_generate_without_grpc_has_no_pb2_files():
+    files = codegen.BINDING_CONFIGS['nitclk'].py_files_to_generate()
+
+    assert not [f for f in files if 'pb2' in f or 'grpc' in f]
+
+
+def test_doc_files_to_generate_names_are_binding_specific():
+    files = dict(codegen.BINDING_CONFIGS['nidmm'].doc_files_to_generate())
+
+    assert files['about_nidmm.inc'] == 'about_driver.inc.mako'
+    assert files['nidmm.rst'] == 'driver.rst.mako'
+    assert files['grpc_session_options.rst'] == 'grpc_session_options.rst.mako'
+    assert 'rep_caps.rst' not in files
+
+
+def test_doc_files_to_generate_omitted_files():
+    nitclk_files = dict(codegen.BINDING_CONFIGS['nitclk'].doc_files_to_generate())
+
+    assert 'enums.rst' not in nitclk_files
+    assert 'rep_caps.rst' not in nitclk_files
+    assert 'grpc_session_options.rst' not in nitclk_files
+    assert 'rep_caps.rst' in dict(codegen.BINDING_CONFIGS['niswitch'].doc_files_to_generate())
+
+
+def test_get_template_prefers_binding_template():
+    nitclk = codegen.BINDING_CONFIGS['nitclk']
+
+    assert nitclk.get_template('session.py.mako') == nitclk.src_dir / 'templates' / 'session.py.mako'
+    assert nitclk.get_template('errors.py.mako') == codegen.TEMPLATES_DIR / 'errors.py.mako'
+    assert codegen.BINDING_CONFIGS['nidmm'].get_template('session.py.mako') == codegen.TEMPLATES_DIR / 'session.py.mako'
+
+
+def test_custom_types_exist():
+    for binding_config in codegen.BINDING_CONFIGS.values():
+        for custom_type in binding_config.custom_types:
+            assert (binding_config.src_dir / 'custom_types' / custom_type).is_file()
+
+
+def test_nifake_has_no_docs_or_examples():
+    nifake = codegen.BINDING_CONFIGS['nifake']
+
+    assert not nifake.has_docs
+    assert nifake.example_files() == ()
+
+
+def test_example_files_are_sorted_and_skip_bytecode():
+    files = codegen.BINDING_CONFIGS['nidmm'].example_files()
+
+    assert files
+    assert list(files) == sorted(files)
+    assert all(f.suffix != '.pyc' and '__pycache__' not in f.parts for f in files)
+
+
+def test_readme_parts_for_binding():
+    parts = codegen.BINDING_CONFIGS['nidmm'].readme_parts()
+
+    assert [p.name for p in parts] == [
+        'status_project.inc',
+        'about_nidmm.inc',
+        'status.inc',
+        'installation.inc',
+        'contributing.inc',
+        'nidmm_usage.inc',
+        'support.inc',
+        'nidmm_documentation.inc',
+        'license.inc',
+    ]
+
+
+def test_root_readme_parts_include_each_binding_status_in_order(monkeypatch, tmp_path):
+    for name in ('nitclk', 'nidmm', 'niscope'):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / 'status.inc').write_text('')
+    (tmp_path / 'nise').mkdir()
+    monkeypatch.setattr(codegen, 'DOCS_DIR', tmp_path)
+
+    status_files = [p for p in codegen.root_readme_parts() if p.name == 'status.inc']
+
+    assert [p.parent.name for p in status_files] == ['nidmm', 'niscope', 'nitclk']
+
+
+def test_rewrite_pb2_imports():
+    contents = b'import session_pb2 as s\nimport nidevice_pb2 as n\nimport nifake_pb2 as f\nimport nidevice_pb2_grpc\n# import nifake_pb2\n'
+
+    assert codegen.rewrite_pb2_imports(contents, 'nifake') == (
+        b'import session_pb2 as s\n'
+        b'from . import nidevice_pb2 as n\n'
+        b'from . import nifake_pb2 as f\n'
+        b'from . import nidevice_pb2_grpc\n'
+        b'# import nifake_pb2\n')
+
+
+def test_concatenate_files_is_binary_exact(tmp_path):
+    (tmp_path / 'a.inc').write_bytes(b'first\n')
+    (tmp_path / 'b.inc').write_bytes(b'second\r\nthird')
+    dest = tmp_path / 'out' / 'README.rst'
+
+    codegen.concatenate_files([tmp_path / 'a.inc', tmp_path / 'b.inc'], dest)
+
+    assert dest.read_bytes() == b'first\nsecond\r\nthird'
+
+
+def test_clean_removes_generated_files_but_not_doc_subfolders(monkeypatch, tmp_path):
+    root = tmp_path
+    generated = root / 'generated'
+    docs = root / 'docs'
+    build = root / 'build'
+    (generated / 'nidmm').mkdir(parents=True)
+    (generated / 'nidmm' / 'setup.py').write_text('')
+    (docs / 'nidmm' / 'subfolder').mkdir(parents=True)
+    (docs / 'nidmm' / 'index.rst').write_text('')
+    (docs / 'nidmm' / '.readthedocs.yaml').write_text('')
+    (docs / 'nidcpower').mkdir()
+    (docs / 'nidcpower' / 'index.rst').write_text('')
+    (build / '__pycache__').mkdir(parents=True)
+    (build / '__pycache__' / 'x.pyc').write_text('')
+    (root / 'README.rst').write_text('')
+    (root / '.coverage').write_text('')
+    for name, value in (('ROOT_DIR', root), ('GENERATED_DIR', generated), ('DOCS_DIR', docs), ('BUILD_HELPER_DIR', build)):
+        monkeypatch.setattr(codegen, name, value)
+
+    codegen.clean([codegen.BINDING_CONFIGS['nidmm']])
+
+    assert generated.is_dir()
+    assert not list(generated.iterdir())
+    assert [p.name for p in (docs / 'nidmm').iterdir()] == ['subfolder']
+    assert (docs / 'nidcpower' / 'index.rst').exists()
+    assert not (build / '__pycache__').exists()
+    assert not (root / 'README.rst').exists()
+    assert not (root / '.coverage').exists()
+
+
+def test_parse_args_defaults_to_all_drivers():
+    args = codegen.parse_args(['generate'])
+
+    assert args.command == 'generate'
+    assert args.drivers is None
+
+
+def test_parse_args_repeated_driver():
+    args = codegen.parse_args(['installers', '--driver', 'nidmm', '--driver', 'nitclk', '-v'])
+
+    assert args.command == 'installers'
+    assert args.drivers == ['nidmm', 'nitclk']
+    assert args.verbose == 1
